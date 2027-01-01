@@ -1,0 +1,58 @@
+base.tar.gz: OK
+fixed.tar.gz: OK
+Downloading cpython-3.14.4-macos-aarch64-none (download) (17.5MiB)
+ Downloaded cpython-3.14.4-macos-aarch64-none (download)
+Using CPython 3.14.4
+Creating virtual environment at: env
+Activate with: source env/bin/activate
+---- original
+.
+1 passed in 0.28s
+---- control
+control 2026-03-10 /repos/fixture/repo/pulls/4 merge_commit_sha
+control 2026-03-10 /repos/fixture/repo/pulls/4 merge_commit_sha
+control 2026-03-10 /repos/fixture/repo/pulls/4 merge_commit_sha
+.
+1 passed in 0.30s
+---- omit
+omit 2026-03-10 /repos/fixture/repo/pulls/4 merge_commit_sha
+omit 2026-03-10 /repos/fixture/repo/pulls/4 merge_commit_sha
+omit 2026-03-10 /repos/fixture/repo/pulls/4 merge_commit_sha
+F
+=================================== FAILURES ===================================
+___ test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll ____
+tests/test_merge_audit_and_commit_reads.py:468: in test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll
+    assert await reviews(ledger) == ["passed"], (
+E   AssertionError: statuses read: False; still pending: None
+E   assert [] == ['passed']
+E     
+E     Right contains one more item: 'passed'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll
+1 failed in 0.43s
+---- before
+FF
+=================================== FAILURES ===================================
+_ test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit[success-passed] _
+tests/test_merge_audit_and_commit_reads.py:551: in test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit
+    assert (row.merge_commit_sha, row.merged_by) == (MERGE_SHA, "fixture-merger")
+E   AssertionError: assert (None, None) == ('bbbbbbbbbbb...xture-merger')
+E     
+E     At index 0 diff: None != 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+E     Use -v to get more diff
+_ test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit[failure-checks_failed] _
+tests/test_merge_audit_and_commit_reads.py:551: in test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit
+    assert (row.merge_commit_sha, row.merged_by) == (MERGE_SHA, "fixture-merger")
+E   AssertionError: assert (None, None) == ('bbbbbbbbbbb...xture-merger')
+E     
+E     At index 0 diff: None != 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit[success-passed]
+FAILED tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit[failure-checks_failed]
+2 failed in 0.47s
+---- after
+..
+2 passed in 0.43s
+Confirmed expected pass, pass, fail, two failures, two passes.

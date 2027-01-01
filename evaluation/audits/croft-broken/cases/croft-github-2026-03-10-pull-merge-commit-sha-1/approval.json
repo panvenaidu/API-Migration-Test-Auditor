@@ -1,0 +1,10 @@
+{
+  "candidate_id": "croft-github-2026-03-10-pull-merge-commit-sha-1",
+  "reviewer": "Panvee",
+  "approved": "2026-12-23",
+  "minutes": null,
+  "note": "The owner approved the test. An AI assistant prepared the draft and ran the command.",
+  "draft_sha256": "ceb9851a0b850b2deb771ad3e5dd228835c25a3ba34d112f5197e073ae8b5899",
+  "source_sha256": "ebc28a815e408ab479e0a20823cd3cab11ee4c0878f597f49f6fe90ff871cb86",
+  "requirements_sha256": "e0b4aca01005d1867f201247b29c4d2345786e83f42437c5caf563f839bf3ef8"
+}

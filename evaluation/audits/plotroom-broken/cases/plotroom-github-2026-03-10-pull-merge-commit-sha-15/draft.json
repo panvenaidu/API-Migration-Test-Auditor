@@ -1,0 +1,35 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-15",
+  "adapter": "httpx",
+  "test_id": "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll",
+  "route": null,
+  "api_version": "2026-03-10",
+  "fake_file": "tests/test_outside_merge.py",
+  "fake_line": 453,
+  "reviewed_failure": "assert [] == ['passed']",
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "src",
+  "lockfile_from": "base",
+  "requirements": null,
+  "skip_packages": [
+    "pywin32"
+  ],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "test_choices": [
+    "tests/test_outside_merge.py::test_the_poller_judges_a_merge_made_outside_the_gate",
+    "tests/test_merge_audit_and_commit_reads.py::test_outside_merge_audit_does_not_pass_a_merge_over_a_failed_legacy_status",
+    "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll"
+  ],
+  "route_choices": [
+    "/repos/{owner}/{repo}/pulls",
+    "/repos/{owner}/{repo}/pulls/{pull_number}"
+  ],
+  "notes": [
+    "The test file uses an HTTPX mock transport. The version and route are checked while the test runs.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "Left out, because they have no Linux wheel: pywin32."
+  ]
+}

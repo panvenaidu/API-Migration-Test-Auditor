@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-change-2",
+  "kind": "run",
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-15",
+  "arm": "change",
+  "attempt": 2,
+  "input_digests": {
+    "base": "cfe21149b6625a511d3a966f1fbce837a85eb0c4d6e1fba20468ee0726aa8871",
+    "image": "786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+    "requirements.txt": "313ece81a690ad27926fe6e680ac4975533377c8615d6b08a278cc41d9b0ea39",
+    "auditor_http_answers.py": "858786bda1850fd861cf7bfaa0c53c98e8dda1263b18ec7f3d5f05d1f7689abf"
+  },
+  "match_count": 3,
+  "outcome": "failed",
+  "duration_seconds": 5.37,
+  "detail": "Without the field the app asked for something else, and the fake answer refused: POST /graphql (503)"
+}

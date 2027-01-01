@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-original-2",
+  "kind": "run",
+  "candidate_id": "java-dependency-analyzer-github-2026-03-10-cvss-1",
+  "arm": "original",
+  "attempt": 2,
+  "input_digests": {
+    "base": "fa6981621897606cad14dd771da5b8238144d2841996ff1332d7335da011d63a",
+    "image": "786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+    "requirements.txt": "02cbc919dc5f6cc9687d90e37dc92472d7cb1124d1ee8378d3df076f4a93c66f"
+  },
+  "match_count": null,
+  "outcome": "passed",
+  "duration_seconds": 1.98,
+  "detail": null
+}

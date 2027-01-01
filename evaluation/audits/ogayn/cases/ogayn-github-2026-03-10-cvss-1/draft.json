@@ -1,0 +1,41 @@
+{
+  "candidate_id": "ogayn-github-2026-03-10-cvss-1",
+  "adapter": "httpx",
+  "test_id": "event_intelligence/tests/test_github_adapter.py::test_source_profile_and_release_advisory_mapping_are_explicit",
+  "route": null,
+  "api_version": "2026-03-10",
+  "api_host": "api.github.test",
+  "fake_file": "event_intelligence/tests/test_github_adapter.py",
+  "fake_line": 92,
+  "reviewed_failure": null,
+  "image": "python:3.11-bookworm@sha256:59ce5371bb6eb927616f5882ac7a38a9230df547ef128c25f2e52327c2639fc6",
+  "python_version": "3.11",
+  "layout": "src",
+  "app_folder": "event_intelligence/src",
+  "lockfile_from": null,
+  "requirements": "requirements.txt",
+  "skip_packages": [],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "test_choices": [
+    "event_intelligence/tests/test_github_adapter.py::test_source_profile_and_release_advisory_mapping_are_explicit"
+  ],
+  "route_choices": [
+    "/advisories",
+    "/advisories/{ghsa_id}",
+    "/enterprises/{enterprise}/dependabot/alerts",
+    "/orgs/{org}/dependabot/alerts",
+    "/orgs/{org}/security-advisories",
+    "/repos/{owner}/{repo}/dependabot/alerts",
+    "/repos/{owner}/{repo}/dependabot/alerts/{alert_number}",
+    "/repos/{owner}/{repo}/security-advisories",
+    "/repos/{owner}/{repo}/security-advisories/reports",
+    "/repos/{owner}/{repo}/security-advisories/{ghsa_id}"
+  ],
+  "notes": [
+    "The test file uses an HTTPX mock transport. The version and route are checked while the test runs.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "The project has no uv.lock, so only pytest is installed. If its tests need more, add pinned packages with hashes to requirements.txt beside the case folders."
+  ]
+}

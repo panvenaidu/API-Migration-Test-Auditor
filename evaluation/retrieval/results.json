@@ -1,0 +1,1143 @@
+{
+  "runs": [
+    {
+      "method": "bm25",
+      "set": "tune",
+      "settings": {
+        "k1": 1.5,
+        "b": 0.75,
+        "unit": "whole note"
+      },
+      "commit": {
+        "sha": "eab78a507cc52c41b1853819f9d6c88fde2f9983",
+        "uncommitted_changes": false
+      },
+      "summary": {
+        "exact": {
+          "recall_at_3": 13,
+          "of": 13,
+          "mrr": 0.949
+        },
+        "plain": {
+          "recall_at_3": 11,
+          "of": 13,
+          "mrr": 0.727
+        },
+        "all": {
+          "recall_at_3": 24,
+          "of": 26,
+          "mrr": 0.838
+        }
+      },
+      "questions": [
+        {
+          "id": "q01-exact",
+          "note": 1,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q01-plain",
+          "note": 1,
+          "kind": "plain",
+          "rank": 26
+        },
+        {
+          "id": "q06-exact",
+          "note": 6,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q06-plain",
+          "note": 6,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q09-exact",
+          "note": 9,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q09-plain",
+          "note": 9,
+          "kind": "plain",
+          "rank": 4
+        },
+        {
+          "id": "q10-exact",
+          "note": 10,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q10-plain",
+          "note": 10,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q12-exact",
+          "note": 12,
+          "kind": "exact",
+          "rank": 3
+        },
+        {
+          "id": "q12-plain",
+          "note": 12,
+          "kind": "plain",
+          "rank": 3
+        },
+        {
+          "id": "q15-exact",
+          "note": 15,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q15-plain",
+          "note": 15,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q17-exact",
+          "note": 17,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q17-plain",
+          "note": 17,
+          "kind": "plain",
+          "rank": 2
+        },
+        {
+          "id": "q19-exact",
+          "note": 19,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q19-plain",
+          "note": 19,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q20-exact",
+          "note": 20,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q20-plain",
+          "note": 20,
+          "kind": "plain",
+          "rank": 3
+        },
+        {
+          "id": "q22-exact",
+          "note": 22,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q22-plain",
+          "note": 22,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q24-exact",
+          "note": 24,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q24-plain",
+          "note": 24,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q25-exact",
+          "note": 25,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q25-plain",
+          "note": 25,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q26-exact",
+          "note": 26,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q26-plain",
+          "note": 26,
+          "kind": "plain",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "method": "bm25-chunks",
+      "set": "tune",
+      "settings": {
+        "k1": 1.5,
+        "b": 0.75,
+        "unit": "title + words",
+        "size": 50,
+        "overlap": 25
+      },
+      "commit": {
+        "sha": "b950aecb8c22d89b3f2515c53c0579516d67b5cb",
+        "uncommitted_changes": false
+      },
+      "summary": {
+        "exact": {
+          "recall_at_3": 13,
+          "of": 13,
+          "mrr": 1.0
+        },
+        "plain": {
+          "recall_at_3": 11,
+          "of": 13,
+          "mrr": 0.672
+        },
+        "all": {
+          "recall_at_3": 24,
+          "of": 26,
+          "mrr": 0.836
+        }
+      },
+      "questions": [
+        {
+          "id": "q01-exact",
+          "note": 1,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q01-plain",
+          "note": 1,
+          "kind": "plain",
+          "rank": 26
+        },
+        {
+          "id": "q06-exact",
+          "note": 6,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q06-plain",
+          "note": 6,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q09-exact",
+          "note": 9,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q09-plain",
+          "note": 9,
+          "kind": "plain",
+          "rank": 5
+        },
+        {
+          "id": "q10-exact",
+          "note": 10,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q10-plain",
+          "note": 10,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q12-exact",
+          "note": 12,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q12-plain",
+          "note": 12,
+          "kind": "plain",
+          "rank": 3
+        },
+        {
+          "id": "q15-exact",
+          "note": 15,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q15-plain",
+          "note": 15,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q17-exact",
+          "note": 17,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q17-plain",
+          "note": 17,
+          "kind": "plain",
+          "rank": 2
+        },
+        {
+          "id": "q19-exact",
+          "note": 19,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q19-plain",
+          "note": 19,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q20-exact",
+          "note": 20,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q20-plain",
+          "note": 20,
+          "kind": "plain",
+          "rank": 3
+        },
+        {
+          "id": "q22-exact",
+          "note": 22,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q22-plain",
+          "note": 22,
+          "kind": "plain",
+          "rank": 3
+        },
+        {
+          "id": "q24-exact",
+          "note": 24,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q24-plain",
+          "note": 24,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q25-exact",
+          "note": 25,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q25-plain",
+          "note": 25,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q26-exact",
+          "note": 26,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q26-plain",
+          "note": 26,
+          "kind": "plain",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "method": "embeddings",
+      "set": "tune",
+      "settings": {
+        "model": "embeddinggemma:latest",
+        "unit": "whole note",
+        "similarity": "cosine",
+        "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "ollama_version": "0.32.13"
+      },
+      "commit": {
+        "sha": "4d8f08085bfbdc35c9953e8c07d92130e2a482f7",
+        "uncommitted_changes": false
+      },
+      "summary": {
+        "exact": {
+          "recall_at_3": 13,
+          "of": 13,
+          "mrr": 1.0
+        },
+        "plain": {
+          "recall_at_3": 13,
+          "of": 13,
+          "mrr": 0.962
+        },
+        "all": {
+          "recall_at_3": 26,
+          "of": 26,
+          "mrr": 0.981
+        }
+      },
+      "questions": [
+        {
+          "id": "q01-exact",
+          "note": 1,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q01-plain",
+          "note": 1,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q06-exact",
+          "note": 6,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q06-plain",
+          "note": 6,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q09-exact",
+          "note": 9,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q09-plain",
+          "note": 9,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q10-exact",
+          "note": 10,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q10-plain",
+          "note": 10,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q12-exact",
+          "note": 12,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q12-plain",
+          "note": 12,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q15-exact",
+          "note": 15,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q15-plain",
+          "note": 15,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q17-exact",
+          "note": 17,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q17-plain",
+          "note": 17,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q19-exact",
+          "note": 19,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q19-plain",
+          "note": 19,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q20-exact",
+          "note": 20,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q20-plain",
+          "note": 20,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q22-exact",
+          "note": 22,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q22-plain",
+          "note": 22,
+          "kind": "plain",
+          "rank": 2
+        },
+        {
+          "id": "q24-exact",
+          "note": 24,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q24-plain",
+          "note": 24,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q25-exact",
+          "note": 25,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q25-plain",
+          "note": 25,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q26-exact",
+          "note": 26,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q26-plain",
+          "note": 26,
+          "kind": "plain",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "method": "hybrid",
+      "set": "tune",
+      "settings": {
+        "fuses": [
+          "bm25",
+          "embeddings"
+        ],
+        "model": "embeddinggemma:latest",
+        "k": 60,
+        "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "ollama_version": "0.32.13"
+      },
+      "commit": {
+        "sha": "22205882f792359be229ece9d9f1dbd059021d42",
+        "uncommitted_changes": false
+      },
+      "summary": {
+        "exact": {
+          "recall_at_3": 13,
+          "of": 13,
+          "mrr": 0.962
+        },
+        "plain": {
+          "recall_at_3": 12,
+          "of": 13,
+          "mrr": 0.894
+        },
+        "all": {
+          "recall_at_3": 25,
+          "of": 26,
+          "mrr": 0.928
+        }
+      },
+      "questions": [
+        {
+          "id": "q01-exact",
+          "note": 1,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q01-plain",
+          "note": 1,
+          "kind": "plain",
+          "rank": 8
+        },
+        {
+          "id": "q06-exact",
+          "note": 6,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q06-plain",
+          "note": 6,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q09-exact",
+          "note": 9,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q09-plain",
+          "note": 9,
+          "kind": "plain",
+          "rank": 2
+        },
+        {
+          "id": "q10-exact",
+          "note": 10,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q10-plain",
+          "note": 10,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q12-exact",
+          "note": 12,
+          "kind": "exact",
+          "rank": 2
+        },
+        {
+          "id": "q12-plain",
+          "note": 12,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q15-exact",
+          "note": 15,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q15-plain",
+          "note": 15,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q17-exact",
+          "note": 17,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q17-plain",
+          "note": 17,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q19-exact",
+          "note": 19,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q19-plain",
+          "note": 19,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q20-exact",
+          "note": 20,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q20-plain",
+          "note": 20,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q22-exact",
+          "note": 22,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q22-plain",
+          "note": 22,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q24-exact",
+          "note": 24,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q24-plain",
+          "note": 24,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q25-exact",
+          "note": 25,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q25-plain",
+          "note": 25,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q26-exact",
+          "note": 26,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q26-plain",
+          "note": 26,
+          "kind": "plain",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "method": "bm25",
+      "set": "test",
+      "settings": {
+        "k1": 1.5,
+        "b": 0.75,
+        "unit": "whole note"
+      },
+      "commit": {
+        "sha": "1eeb4be25d2f1829efba29843f31c560aca2d784",
+        "uncommitted_changes": false
+      },
+      "summary": {
+        "exact": {
+          "recall_at_3": 13,
+          "of": 13,
+          "mrr": 1.0
+        },
+        "plain": {
+          "recall_at_3": 8,
+          "of": 13,
+          "mrr": 0.661
+        },
+        "all": {
+          "recall_at_3": 21,
+          "of": 26,
+          "mrr": 0.83
+        }
+      },
+      "questions": [
+        {
+          "id": "q02-exact",
+          "note": 2,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q02-plain",
+          "note": 2,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q03-exact",
+          "note": 3,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q03-plain",
+          "note": 3,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q04-exact",
+          "note": 4,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q04-plain",
+          "note": 4,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q05-exact",
+          "note": 5,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q05-plain",
+          "note": 5,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q07-exact",
+          "note": 7,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q07-plain",
+          "note": 7,
+          "kind": "plain",
+          "rank": 4
+        },
+        {
+          "id": "q08-exact",
+          "note": 8,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q08-plain",
+          "note": 8,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q11-exact",
+          "note": 11,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q11-plain",
+          "note": 11,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q13-exact",
+          "note": 13,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q13-plain",
+          "note": 13,
+          "kind": "plain",
+          "rank": 2
+        },
+        {
+          "id": "q14-exact",
+          "note": 14,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q14-plain",
+          "note": 14,
+          "kind": "plain",
+          "rank": 4
+        },
+        {
+          "id": "q16-exact",
+          "note": 16,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q16-plain",
+          "note": 16,
+          "kind": "plain",
+          "rank": 7
+        },
+        {
+          "id": "q18-exact",
+          "note": 18,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q18-plain",
+          "note": 18,
+          "kind": "plain",
+          "rank": 5
+        },
+        {
+          "id": "q21-exact",
+          "note": 21,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q21-plain",
+          "note": 21,
+          "kind": "plain",
+          "rank": 4
+        },
+        {
+          "id": "q23-exact",
+          "note": 23,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q23-plain",
+          "note": 23,
+          "kind": "plain",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "method": "embeddings",
+      "set": "test",
+      "settings": {
+        "model": "embeddinggemma:latest",
+        "unit": "whole note",
+        "similarity": "cosine",
+        "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "ollama_version": "0.32.13"
+      },
+      "commit": {
+        "sha": "67c7a9040fba38e2584e00476a233bc073cd1cb1",
+        "uncommitted_changes": false
+      },
+      "summary": {
+        "exact": {
+          "recall_at_3": 13,
+          "of": 13,
+          "mrr": 1.0
+        },
+        "plain": {
+          "recall_at_3": 11,
+          "of": 13,
+          "mrr": 0.791
+        },
+        "all": {
+          "recall_at_3": 24,
+          "of": 26,
+          "mrr": 0.896
+        }
+      },
+      "questions": [
+        {
+          "id": "q02-exact",
+          "note": 2,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q02-plain",
+          "note": 2,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q03-exact",
+          "note": 3,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q03-plain",
+          "note": 3,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q04-exact",
+          "note": 4,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q04-plain",
+          "note": 4,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q05-exact",
+          "note": 5,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q05-plain",
+          "note": 5,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q07-exact",
+          "note": 7,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q07-plain",
+          "note": 7,
+          "kind": "plain",
+          "rank": 3
+        },
+        {
+          "id": "q08-exact",
+          "note": 8,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q08-plain",
+          "note": 8,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q11-exact",
+          "note": 11,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q11-plain",
+          "note": 11,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q13-exact",
+          "note": 13,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q13-plain",
+          "note": 13,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q14-exact",
+          "note": 14,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q14-plain",
+          "note": 14,
+          "kind": "plain",
+          "rank": 1
+        },
+        {
+          "id": "q16-exact",
+          "note": 16,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q16-plain",
+          "note": 16,
+          "kind": "plain",
+          "rank": 2
+        },
+        {
+          "id": "q18-exact",
+          "note": 18,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q18-plain",
+          "note": 18,
+          "kind": "plain",
+          "rank": 5
+        },
+        {
+          "id": "q21-exact",
+          "note": 21,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q21-plain",
+          "note": 21,
+          "kind": "plain",
+          "rank": 4
+        },
+        {
+          "id": "q23-exact",
+          "note": 23,
+          "kind": "exact",
+          "rank": 1
+        },
+        {
+          "id": "q23-plain",
+          "note": 23,
+          "kind": "plain",
+          "rank": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "method": "model",
+  "model": "qwen3.5:9b",
+  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "ollama": "0.32.13",
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "num_predict": 1200
+  },
+  "rules_sha256": "b9264455400cb334e2987b74a84ce0a2afc44e1c036c084c7895561390336a40",
+  "cases": {
+    "plotroom-broken-11": {
+      "verdict": "no_regression_observed",
+      "evidence_sha256": "74ba19b1797c127a7868e982273f9523c71cd36e96951c9ac3fffa271b859050",
+      "refused_because": [],
+      "replaced_by_template": false,
+      "sentences": [
+        {
+          "part": "change",
+          "text": "The API response no longer includes the `merge_commit_sha` field.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads this value from the database row and passes it to the `PullRequest` object constructor.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The replay showed that removing the field did not cause the test to fail, likely because the code path does not strictly require this value or handles a missing value gracefully.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check if other parts of the codebase rely on `merge_commit_sha` being present in the `PullRequest` object.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Update the fake API answer in the test to omit this field to match the new API behavior.",
+          "cites": [
+            "fake"
+          ]
+        }
+      ]
+    },
+    "plotroom-broken-15": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "4f4f67d96473e87f6e5ee1c8835191f6d4c47366d956d3ec5088b8c45674281d",
+      "refused_because": [],
+      "replaced_by_template": false,
+      "sentences": [
+        {
+          "part": "change",
+          "text": "The API response no longer includes the `merge_commit_sha` field.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads this value when building a `PullRequest` object from a database row.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test failed because the fake answer lacked the field, causing an assertion to compare an empty list against `['passed']`.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed before because the fake answer originally included the `merge_commit_sha` value.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Update the fake answer to omit the `merge_commit_sha` field or remove it from the app's object construction.",
+          "cites": [
+            "app",
+            "fake"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check if other parts of the code depend on this missing field.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "plotroom-fixed-11": {
+      "verdict": "inconclusive",
+      "evidence_sha256": "2e73c4d6df35701edf99525329aac1be615b0546eac330592febc9aa5026de49",
+      "refused_because": [],
+      "replaced_by_template": false,
+      "sentences": [
+        {
+          "part": "change",
+          "text": "The API no longer returns the `merge_commit_sha` field in pull request responses.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads this field from the database row and passes it to the `PullRequest` object constructor.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The replay shows the test passed in all three runs, even after removing the field from the fake answer.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test likely does not depend on this specific value because the removal did not cause a failure.",
+          "cites": [
+            "runs",
+            "limits"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check if other parts of the code expect `merge_commit_sha` to be present in the `PullRequest` object.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Update the fake API answer to stop providing `merge_commit_sha` if it is not needed for the test logic.",
+          "cites": [
+            "fake",
+            "note"
+          ]
+        }
+      ]
+    },
+    "plotroom-fixed-15": {
+      "verdict": "inconclusive",
+      "evidence_sha256": "a3a9d7ae1da5faf24c69eac15c790f911fe7bf3bb8d6d90c8b6bcbbb55bbe72f",
+      "refused_because": [],
+      "replaced_by_template": false,
+      "sentences": [
+        {
+          "part": "change",
+          "text": "The API no longer returns the `merge_commit_sha` field in pull request responses.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads this field from the database row and passes it to the `PullRequest` object.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "Removing the field caused the fake answer to refuse the request with a 503 error because the app asked for something else.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed before because the fake answer included `merge_commit_sha` in its payload.",
+          "cites": [
+            "fake",
+            "test"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Update the fake answer to stop including `merge_commit_sha` or remove it from the app's request logic.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check if other parts of the code depend on this field being present in the API response.",
+          "cites": [
+            "app",
+            "fake"
+          ]
+        }
+      ]
+    }
+  }
+}

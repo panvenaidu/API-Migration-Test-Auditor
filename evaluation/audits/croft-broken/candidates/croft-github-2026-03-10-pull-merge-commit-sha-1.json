@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "croft-github-2026-03-10-pull-merge-commit-sha-1",
+  "kind": "candidate",
+  "rule_id": "github-2026-03-10-pull-merge-commit-sha",
+  "repository": "https://github.com/vitali87/croft",
+  "commit": "b0a633b261b9b9160eba612bd1351ab847433c5b",
+  "test_id": "scripts/tests/test_release_now.py",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "mock",
+      "path": "scripts/tests/test_release_now.py",
+      "line": 185
+    },
+    {
+      "role": "version_header",
+      "path": "scripts/release_now.py",
+      "line": 57
+    },
+    {
+      "role": "field_read",
+      "path": "scripts/release_now.py",
+      "line": 201
+    }
+  ],
+  "reasons": [
+    "App code asks for 2026-03-10 and reads merge_commit_sha, and this test's fake answer still has it.",
+    "App code also names the route part pulls at scripts/release_now.py:201."
+  ],
+  "coverage_gaps": [
+    "Read without running. The version, route and field read were not observed together at run time."
+  ]
+}

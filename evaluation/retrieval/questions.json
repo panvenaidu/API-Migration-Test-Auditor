@@ -1,0 +1,316 @@
+{
+  "questions": [
+    {
+      "id": "q01-exact",
+      "note": 1,
+      "kind": "exact",
+      "text": "`rate` is missing from the `GET /rate_limit` response"
+    },
+    {
+      "id": "q02-exact",
+      "note": 2,
+      "kind": "exact",
+      "text": "Creating a team with `POST /orgs/{org}/teams` no longer accepts the `permission` property"
+    },
+    {
+      "id": "q03-exact",
+      "note": 3,
+      "kind": "exact",
+      "text": "`GET /repos/{owner}/{repo}/contents/{path}` lists a submodule with `type` \"submodule\" instead of \"file\""
+    },
+    {
+      "id": "q04-exact",
+      "note": 4,
+      "kind": "exact",
+      "text": "A SARIF download now has `Content-Type` `application/sarif+json` instead of `application/json+sarif`"
+    },
+    {
+      "id": "q05-exact",
+      "note": 5,
+      "kind": "exact",
+      "text": "`use_squash_pr_title_as_default` is missing from repository settings responses"
+    },
+    {
+      "id": "q06-exact",
+      "note": 6,
+      "kind": "exact",
+      "text": "`authorizations_url` is missing from the `GET /` API root response"
+    },
+    {
+      "id": "q07-exact",
+      "note": 7,
+      "kind": "exact",
+      "text": "Response properties changed by the `beta` media type, such as `master_branch`, are deprecated"
+    },
+    {
+      "id": "q08-exact",
+      "note": 8,
+      "kind": "exact",
+      "text": "`history` and `forks` are missing from gists returned by `GET /gists`"
+    },
+    {
+      "id": "q09-exact",
+      "note": 9,
+      "kind": "exact",
+      "text": "`DELETE /app/installations/{installation_id}` returns `202` instead of `204`"
+    },
+    {
+      "id": "q10-exact",
+      "note": 10,
+      "kind": "exact",
+      "text": "`secret_scanning_push_protection_custom_link_enabled` is missing from `GET /orgs/{org}`"
+    },
+    {
+      "id": "q11-exact",
+      "note": 11,
+      "kind": "exact",
+      "text": "Code scanning default setup `languages` lists `javascript-typescript` instead of `javascript` and `typescript`"
+    },
+    {
+      "id": "q12-exact",
+      "note": 12,
+      "kind": "exact",
+      "text": "`has_downloads` is missing from repository responses"
+    },
+    {
+      "id": "q13-exact",
+      "note": 13,
+      "kind": "exact",
+      "text": "`POST /user/repos` returns `451` instead of `422` when blocked by trade controls"
+    },
+    {
+      "id": "q14-exact",
+      "note": 14,
+      "kind": "exact",
+      "text": "`DELETE /orgs/{org}` returns `451` instead of `403` when blocked by trade controls"
+    },
+    {
+      "id": "q15-exact",
+      "note": 15,
+      "kind": "exact",
+      "text": "`DELETE /orgs/{org}/members/{username}` returns `451` instead of `403`"
+    },
+    {
+      "id": "q16-exact",
+      "note": 16,
+      "kind": "exact",
+      "text": "`PUT /orgs/{org}/memberships/{username}` returns `451` instead of `403`"
+    },
+    {
+      "id": "q17-exact",
+      "note": 17,
+      "kind": "exact",
+      "text": "`PATCH /user/repository_invitations/{invitation_id}` returns `451` instead of `403`"
+    },
+    {
+      "id": "q18-exact",
+      "note": 18,
+      "kind": "exact",
+      "text": "`hub_url` is missing from the `GET /` API root response"
+    },
+    {
+      "id": "q19-exact",
+      "note": 19,
+      "kind": "exact",
+      "text": "`cvss` is deprecated in `GET /advisories` responses in favour of `cvss_severities`"
+    },
+    {
+      "id": "q20-exact",
+      "note": 20,
+      "kind": "exact",
+      "text": "Repository detail fields are missing from `GET /orgs/{org}/migrations` responses"
+    },
+    {
+      "id": "q21-exact",
+      "note": 21,
+      "kind": "exact",
+      "text": "The deprecated `/hub` endpoint no longer exists"
+    },
+    {
+      "id": "q22-exact",
+      "note": 22,
+      "kind": "exact",
+      "text": "`merge_commit_sha` is missing from `GET /repos/{owner}/{repo}/pulls/{pull_number}`"
+    },
+    {
+      "id": "q23-exact",
+      "note": 23,
+      "kind": "exact",
+      "text": "`POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches` returns `200` instead of `204`, and `return_run_details` was removed"
+    },
+    {
+      "id": "q24-exact",
+      "note": 24,
+      "kind": "exact",
+      "text": "The singular `assignee` field is missing from issue responses; only `assignees` remains"
+    },
+    {
+      "id": "q25-exact",
+      "note": 25,
+      "kind": "exact",
+      "text": "`PUT /orgs/{org}/dependabot/secrets/{secret_name}` only accepts integers in `selected_repository_ids`"
+    },
+    {
+      "id": "q26-exact",
+      "note": 26,
+      "kind": "exact",
+      "text": "`bundle` is missing from `GET /repos/{owner}/{repo}/attestations/{subject_digest}`; use `bundle_url`"
+    },
+    {
+      "id": "q01-plain",
+      "note": 1,
+      "kind": "plain",
+      "text": "Our script that shows how many API calls we have left now crashes on a missing key after upgrading"
+    },
+    {
+      "id": "q02-plain",
+      "note": 2,
+      "kind": "plain",
+      "text": "Creating a team from our admin tool no longer gives the new team the access level we asked for"
+    },
+    {
+      "id": "q03-plain",
+      "note": 3,
+      "kind": "plain",
+      "text": "Our file browser stopped fetching vendored submodules because the folder listing now labels them differently"
+    },
+    {
+      "id": "q04-plain",
+      "note": 4,
+      "kind": "plain",
+      "text": "Our security tool rejects the code scanning results download because the format header it gets back changed"
+    },
+    {
+      "id": "q05-plain",
+      "note": 5,
+      "kind": "plain",
+      "text": "Our settings sync can no longer read whether squash merges take the pull request title by default"
+    },
+    {
+      "id": "q06-plain",
+      "note": 6,
+      "kind": "plain",
+      "text": "Our old OAuth login helper cannot find the link it used to read from the API's root listing"
+    },
+    {
+      "id": "q07-plain",
+      "note": 7,
+      "kind": "plain",
+      "text": "Our very old client library can no longer find the repository owner or main branch name in responses"
+    },
+    {
+      "id": "q08-plain",
+      "note": 8,
+      "kind": "plain",
+      "text": "Our gist viewer no longer shows the revision list and fork count when it lists gists"
+    },
+    {
+      "id": "q09-plain",
+      "note": 9,
+      "kind": "plain",
+      "text": "Our uninstall script reports failure because removing the app now succeeds with a different code and finishes later"
+    },
+    {
+      "id": "q10-plain",
+      "note": 10,
+      "kind": "plain",
+      "text": "Our org audit dashboard cannot tell whether a custom help link is shown when a secret push is blocked"
+    },
+    {
+      "id": "q11-plain",
+      "note": 11,
+      "kind": "plain",
+      "text": "Our language report for automatic code analysis setup now shows one combined entry for our web code"
+    },
+    {
+      "id": "q12-plain",
+      "note": 12,
+      "kind": "plain",
+      "text": "A repository settings check fails because an ancient downloads flag is no longer in the repo data"
+    },
+    {
+      "id": "q13-plain",
+      "note": 13,
+      "kind": "plain",
+      "text": "Creating a repository for a sanctioned user now fails with a legal reasons error instead of a validation error"
+    },
+    {
+      "id": "q14-plain",
+      "note": 14,
+      "kind": "plain",
+      "text": "Deleting an organization under export restrictions now fails with an error code our handler does not expect"
+    },
+    {
+      "id": "q15-plain",
+      "note": 15,
+      "kind": "plain",
+      "text": "Removing a member from a sanctioned organization returns an unexpected error code, so our offboarding script crashes"
+    },
+    {
+      "id": "q16-plain",
+      "note": 16,
+      "kind": "plain",
+      "text": "Changing someone's role in an export restricted organization now gives an error our code does not recognise"
+    },
+    {
+      "id": "q17-plain",
+      "note": 17,
+      "kind": "plain",
+      "text": "Accepting a repository invite on a trade restricted account now fails with a status our bot does not handle"
+    },
+    {
+      "id": "q18-plain",
+      "note": 18,
+      "kind": "plain",
+      "text": "Our old push subscription code cannot find its endpoint link in the API root anymore"
+    },
+    {
+      "id": "q19-plain",
+      "note": 19,
+      "kind": "plain",
+      "text": "Our vulnerability report shows blank severity scores for security advisories after the upgrade"
+    },
+    {
+      "id": "q20-plain",
+      "note": 20,
+      "kind": "plain",
+      "text": "Our migration status page no longer shows details about each repository being exported"
+    },
+    {
+      "id": "q21-plain",
+      "note": 21,
+      "kind": "plain",
+      "text": "Our old push notification subscription call now fails because that whole endpoint is gone"
+    },
+    {
+      "id": "q22-plain",
+      "note": 22,
+      "kind": "plain",
+      "text": "After upgrading, our release tool cannot find the commit that a merged pull request created"
+    },
+    {
+      "id": "q23-plain",
+      "note": 23,
+      "kind": "plain",
+      "text": "Triggering a workflow now replies with a body describing the run, and our code expecting an empty reply breaks"
+    },
+    {
+      "id": "q24-plain",
+      "note": 24,
+      "kind": "plain",
+      "text": "Our issue sync shows nobody assigned even though the issue clearly has someone assigned"
+    },
+    {
+      "id": "q25-plain",
+      "note": 25,
+      "kind": "plain",
+      "text": "Updating a Dependabot organization secret fails when we send the chosen repositories as text IDs"
+    },
+    {
+      "id": "q26-plain",
+      "note": 26,
+      "kind": "plain",
+      "text": "Our supply chain check cannot verify builds because the attestation list no longer includes the signed bundle"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!-- title: Results · API Migration Test Auditor -->
+<!-- description: Saved replays on six public projects, three detection tests, a search and AI measurement, and the limits. Raw counts. -->
+<section class="title">
+<h1>Results</h1>
+<p class="lead"><strong>{{right}} of {{total}} replay outcomes matched what was written down beforehand</strong>, on {{projects}} public projects. The projects were picked by hand, so this is not an accuracy score.</p>
+</section>
+
+<section class="band">
+<h2>The replay outcomes</h2>
+<p class="intro">Each step of a test ran three times: as written, through the tool, and without the field. Fixed rules work out the answer. Each report describes a specific saved version of a project. The project may have changed since.</p>
+{{groups}}
+<p>AI drafted most of the expected answers, and the author approved them. Two outcomes needed three tries, because the container and then the tool had a gap. The expected answers were not changed.</p>
+<h3>Can it be repeated?</h3>
+<p>Yes. Version 0.1.0 repeated 11 replays on GitHub Actions. The outcomes matched all 110 saved records, covering 99 runs and 11 findings. Some explanation text and a helper file changed. The comparison excludes run times. Repeating a result does not prove it is correct.</p>
+</section>
+
+<section class="band" id="detection">
+<h2>Finding affected projects without running code</h2>
+<p class="intro">Three small tests, each scored once, on projects that were not used to build the tool. “Confirmed” means here: confirmed by reading the code. Nothing ran.</p>
+<table>
+<tr><th scope="col">What the test asked</th><th scope="col">How its cases were chosen</th><th scope="col">What it found</th></tr>
+<tr><th scope="row">1. Does the detector alert on the right projects, compared with plain text search?</th><td>22 projects kept aside, found by searching for the field name: 8 confirmed, 9 harmless, 5 unsettled</td><td><strong class="unsure">Mixed.</strong> On the 17 settled projects, 6 of 9 alerts were right and 6 of 8 confirmed cases were found. It also alerted on 4 of the 5 unsettled projects, which are not in these counts. Plain search: 8 of 13 right, and 8 of 8 found. The way the projects were found favors plain search</td></tr>
+<tr><th scope="row">2. Does a new reading order reach every confirmed case sooner?</th><td>30 cases, kept only if the field name was in both the app and its tests, so the easy ones were already gone</td><td><strong class="bad">No.</strong> To reach all 5 confirmed cases, a person reads about 17.5 cases with the new order, 15.8 with the detector in use and 25.8 with plain search. The new order was dropped. Along the way, 5 of the detector’s 18 alerts were confirmed, and no confirmed case was missed</td></tr>
+<tr><th scope="row">3. Does the group “less likely” hold only harmless alerts?</th><td>30 cases, kept only because the detector alerts on them: 3 confirmed, 27 harmless. So it cannot show missed cases</td><td><strong class="unsure">Too small to tell.</strong> None of the 3 confirmed cases was moved there, and 8 of 27 harmless ones were. The test needed at least 5 confirmed cases, and at least 9 harmless ones to move</td></tr>
+</table>
+<p>Each test asked a different question and chose its cases in a different way, so these numbers are not comparable accuracy scores.</p>
+<h3 id="order">Cases a person reads before every confirmed case is found</h3>
+<p>Second test, 30 cases. Lower is better.</p>
+<dl class="bars">
+<dt>Plain search</dt><dd class="b1"><span></span>25.8</dd>
+<dt>Detector, in use</dt><dd class="b2"><span></span>15.8</dd>
+<dt>Newer method, not adopted</dt><dd class="b3"><span></span>17.5</dd>
+</dl>
+<p>An AI assistant drafted the labels, and the author checked part of them in the second and third tests. The second and third tests were not fully blind: another AI saw labels, or label material, before each of them ran. The detector and the pass marks were fixed by then. In the third test, one label and one rule about projects that had vanished were still changed after that, before the run.</p>
+</section>
+
+<section class="band" id="search">
+<h2>Search and AI</h2>
+<p class="intro">The search is an experiment and is not part of an audit: each finding already names its change note. The AI sentences are optional and never decide a result.</p>
+<table>
+<tr><th scope="col">Question</th><th scope="col">Simple method</th><th scope="col">With a model</th></tr>
+<tr><th scope="row">Is the right change note in the top 3?</th><td>21 of 26, by keywords</td><td><strong>24 of 26</strong>, by meaning (EmbeddingGemma)</td></tr>
+<tr><th scope="row">Can search refuse a question with no answer?</th><td>No. It refused 11 of 26 good questions</td><td>No. It refused 12 of 26, where 3 were allowed</td></tr>
+<tr><th scope="row">How much of a full explanation is covered?</th><td>15 of 20 points, fixed sentences</td><td><strong>19 of 20 points</strong>, with a local model (<code>qwen3.5:9b</code>)</td></tr>
+<tr><th scope="row">Does the code support the AI’s sentences?</th><td>Not counted</td><td>10 of 10, in one run on 5 cases</td></tr>
+</table>
+<p>The 26 questions, written by AI, were kept aside and run once. When a question names the field, both ways of searching find 13 of 13, so the gain is only in everyday wording. The explanation points were counted by an AI only. The author read the 10 sentences knowing that count, so this was not a blind check.</p>
+</section>
+
+<section class="band">
+<h2>What GitHub removed</h2>
+<p class="intro">Comparing GitHub’s two API files, for 2022-11-28 and 2026-03-10, gives 68 removed field names over 1,020 kinds of answer. Each fits a published change note, and the notes name 16 of them.</p>
+</section>
+
+<section class="band">
+<h2>What the words mean</h2>
+<p class="intro">The tool works these out with fixed rules, never with AI. Only the last one is up to a person.</p>
+<dl class="words">
+{{meanings}}
+</dl>
+<p>Reports link to the available API documentation, application code and fake answers. When a test was replayed, the report also sums up its results and names the recorded runs. The run files themselves are not on this website. If nothing was replayed, there is no replay evidence to show.</p>
+</section>
+
+<section class="band">
+<h2>Limits of these results</h2>
+<ul class="plain">
+<li>The samples are small, and the replayed projects were picked by hand.</li>
+<li>All four known bugs are about one field, <code>merge_commit_sha</code>. They were known before the tool ran, and they were used to build it, so they say nothing about accuracy.</li>
+<li>No fixed version of a real project has given “no problem seen” yet. One had nothing to replay, and two tries were inconclusive.</li>
+<li>AI contributed most of the implementation, and drafted test questions, labels and expected answers. See <a href="index.html#ai">development and evaluation transparency</a>.</li>
+<li>Many alerts are harmless.</li>
+<li>Replays are for code you have read, not for unknown code.</li>
+<li>Developer time was not measured, so there is no claim that the tool saves time.</li>
+<li>Nobody outside the project has tried the tool.</li>
+<li>“No problem seen” is about one test. It does not say that the app is safe.</li>
+</ul>
+</section>

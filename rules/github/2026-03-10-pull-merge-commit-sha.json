@@ -1,0 +1,57 @@
+{
+  "kind": "rule",
+  "schema_version": 1,
+  "id": "github-2026-03-10-pull-merge-commit-sha",
+  "provider": "github",
+  "api_version": "2026-03-10",
+  "change": "response_field_removed",
+  "summary": "merge_commit_sha is removed from pull request responses.",
+  "matches": [
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/pulls/{pull_number}",
+      "status": 200,
+      "field_path": "merge_commit_sha"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/pulls",
+      "status": 200,
+      "field_path": "[].merge_commit_sha"
+    }
+  ],
+  "citation": {
+    "url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+    "source_url": "https://raw.githubusercontent.com/github/docs/c31498743de93403add24bf4f5ffcfe7812433c4/data/reusables/rest-api/breaking-changes-changelog.md",
+    "source_sha256": "ab235ce3e08569c21c29dae02ad143237b9654073775a69ab04742b76153afe1",
+    "retrieved": "2026-12-22"
+  },
+  "positive_example": {
+    "description": "A mock for the new version still returns the removed field.",
+    "method": "GET",
+    "path": "/repos/fixture/repo/pulls/4",
+    "api_version": "2026-03-10",
+    "status": 200,
+    "body": {
+      "number": 4,
+      "merged": true,
+      "merge_commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "near_miss": {
+    "description": "Same response, but the client requests the older version that still has the field.",
+    "method": "GET",
+    "path": "/repos/fixture/repo/pulls/4",
+    "api_version": "2022-11-28",
+    "status": 200,
+    "body": {
+      "number": 4,
+      "merged": true,
+      "merge_commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "limits": [
+    "GitHub lists 20 affected endpoints. This rule covers the two that the Plotroom replay handles.",
+    "Pull requests nested inside event and project payloads are not covered."
+  ]
+}

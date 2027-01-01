@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/rcw3bb/java-dependency-analyzer",
+  "commit": "842d9be7ad25dd79be20cab28b40f5a2df45416b",
+  "source": {
+    "url": "https://codeload.github.com/rcw3bb/java-dependency-analyzer/tar.gz/842d9be7ad25dd79be20cab28b40f5a2df45416b",
+    "sha256": "fa6981621897606cad14dd771da5b8238144d2841996ff1332d7335da011d63a"
+  },
+  "rules": {
+    "github-2026-03-10-assignee": "4bd316c435a05dfe995a2059cb2807b052630f196fd436a3ff7ee0a2c233927e",
+    "github-2026-03-10-cvss": "ba9cf46248a4d2951f013375097a4ec43f82b6dfeb6b9741f39fec1977d77add",
+    "github-2026-03-10-pull-merge-commit-sha": "c48a7897b6b7c9c6a7bff8fda8a579793c12876d83c041f9983036c350e83293",
+    "github-2026-03-10-rate-limit-rate": "68e38be8e1599c486b680c74816dada32a17b4291b0b6f72031321d3975385c8"
+  },
+  "files_read": 63,
+  "files_skipped": 0
+}

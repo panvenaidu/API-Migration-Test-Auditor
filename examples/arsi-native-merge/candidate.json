@@ -1,0 +1,40 @@
+{
+  "kind": "candidate",
+  "schema_version": 1,
+  "id": "arsi-native-merge",
+  "rule_id": "github-2026-03-10-pull-merge-commit-sha",
+  "repository": "https://github.com/ARSI-LAB/ARSI",
+  "commit": "ef7fb0d7d875f4ffe0286ff0c7f153331cb3ec34",
+  "test_id": ".github/workflows/bridge/tests/test_import_plan.py::ImportPlanTests::test_native_merge_preserves_internal_merge_and_every_parent_diff",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "test",
+      "path": ".github/workflows/bridge/tests/test_import_plan.py",
+      "line": 48
+    },
+    {
+      "role": "mock",
+      "path": ".github/workflows/bridge/tests/test_import_plan.py",
+      "line": 44
+    },
+    {
+      "role": "version_header",
+      "path": ".github/workflows/bridge/api.py",
+      "line": 49
+    },
+    {
+      "role": "field_read",
+      "path": ".github/workflows/bridge/import_plan.py",
+      "line": 29
+    }
+  ],
+  "reasons": [
+    "The bridge asks for 2026-03-10 and compares merge_commit_sha, which the fake answer still returns."
+  ],
+  "coverage_gaps": [
+    "Selected by hand. The version and route were read from the code, not observed at run time."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "croft-release-label-linux-control-3",
+  "kind": "run",
+  "candidate_id": "croft-release-label",
+  "arm": "control",
+  "attempt": 3,
+  "input_digests": {
+    "base": "ebc28a815e408ab479e0a20823cd3cab11ee4c0878f597f49f6fe90ff871cb86",
+    "image": "786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+    "requirements.txt": "e0b4aca01005d1867f201247b29c4d2345786e83f42437c5caf563f839bf3ef8",
+    "test_release_now.py": "6cf1af244374390ba5e6932b6d7eb8f352d22e4becbb92e5df984c50fcec343d",
+    "auditor_wrap.py": "a10660ddfddadde8fb380b5f7ebf43249118388e3c57ccc60e2daa27ce29c8eb"
+  },
+  "match_count": 1,
+  "outcome": "passed",
+  "duration_seconds": 1.37,
+  "detail": null
+}

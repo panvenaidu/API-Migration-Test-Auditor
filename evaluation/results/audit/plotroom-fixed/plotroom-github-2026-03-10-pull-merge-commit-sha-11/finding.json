@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-finding",
+  "kind": "finding",
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-11",
+  "run_ids": [
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-original-1",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-original-2",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-original-3",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-control-1",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-control-2",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-control-3",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-change-1",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-change-2",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-change-3"
+  ],
+  "observation": "inconclusive",
+  "evidence": [
+    {
+      "claim": "The test that ran: tests/test_merge_controller_e2e.py::test_clerk_next_and_observed_merges",
+      "url": "https://github.com/mgd43b/plotroom/blob/5d9550c1f31d1959f680a4916b558c877658a45b/tests/test_merge_controller_e2e.py#L1319"
+    }
+  ],
+  "limits": [
+    "Computed from the runs alone. It is not a claim that the project has a bug.",
+    "Each arm ran 3 times.",
+    "The field was found 118 times in the control step and 122 times in the step without it. The app behaved differently, so the two steps cannot be compared fairly.",
+    "This test uses a made-up address, epic4.invalid. The approved draft says that it stands for GitHub's API."
+  ],
+  "review": null
+}

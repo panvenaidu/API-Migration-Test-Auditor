@@ -1,0 +1,10 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-11",
+  "reviewer": "Panvee",
+  "approved": "2026-12-23",
+  "minutes": null,
+  "note": "The owner approved the test. An AI assistant prepared the draft and ran the command. The assistant later changed the container image, because this project needs SQLite 3.51.3 or newer, and api_host, because this test calls GitHub's API at a made-up address.",
+  "draft_sha256": "e6f2731cd275bfa655a44da996526c229c43e40a08e9f867cfe1642debd3911b",
+  "source_sha256": "cfe21149b6625a511d3a966f1fbce837a85eb0c4d6e1fba20468ee0726aa8871",
+  "requirements_sha256": null
+}

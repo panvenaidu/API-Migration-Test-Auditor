@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-change-1",
+  "kind": "run",
+  "candidate_id": "java-dependency-analyzer-github-2026-03-10-cvss-1",
+  "arm": "change",
+  "attempt": 1,
+  "input_digests": {
+    "base": "fa6981621897606cad14dd771da5b8238144d2841996ff1332d7335da011d63a",
+    "image": "786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+    "requirements.txt": "02cbc919dc5f6cc9687d90e37dc92472d7cb1124d1ee8378d3df076f4a93c66f",
+    "test_ghsa_scanner.py": "c957ccecec8b27edb4078df10cad9806421478ce141b8b540ffe9f46ba55598f",
+    "auditor_wrap.py": "a10660ddfddadde8fb380b5f7ebf43249118388e3c57ccc60e2daa27ce29c8eb"
+  },
+  "match_count": 1,
+  "outcome": "passed",
+  "duration_seconds": 2.06,
+  "detail": null
+}

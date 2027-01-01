@@ -1,0 +1,47 @@
+{
+  "candidate_id": "java-dependency-analyzer-github-2026-03-10-cvss-1",
+  "adapter": "dictionary",
+  "test_id": "tests/scanners/test_ghsa_scanner.py::TestGhsaScanner::test_scan_returns_vulnerabilities",
+  "route": "/advisories",
+  "api_version": "2026-03-10",
+  "api_host": "api.github.com",
+  "fake_file": "tests/scanners/test_ghsa_scanner.py",
+  "fake_line": 41,
+  "reviewed_failure": null,
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "in_place",
+  "lockfile_from": null,
+  "requirements": "requirements.txt",
+  "skip_packages": [],
+  "pytest_plugins": [
+    "pytest_httpx"
+  ],
+  "test_choices": [
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScanner::test_scan_returns_vulnerabilities",
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScanner::test_severity_extracted_from_label",
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScanner::test_affected_versions_extracted",
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScanner::test_reference_url_is_html_url",
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScannerCache::test_cache_miss_calls_api",
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScannerCache::test_cache_miss_stores_response",
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScannerCache::test_cache_hit_returns_ghsa_cache_source",
+    "tests/scanners/test_ghsa_scanner.py::TestGhsaScannerCache::test_no_cache_still_calls_api"
+  ],
+  "route_choices": [
+    "/advisories",
+    "/advisories/{ghsa_id}",
+    "/enterprises/{enterprise}/dependabot/alerts",
+    "/orgs/{org}/dependabot/alerts",
+    "/orgs/{org}/security-advisories",
+    "/repos/{owner}/{repo}/dependabot/alerts",
+    "/repos/{owner}/{repo}/dependabot/alerts/{alert_number}",
+    "/repos/{owner}/{repo}/security-advisories",
+    "/repos/{owner}/{repo}/security-advisories/reports",
+    "/repos/{owner}/{repo}/security-advisories/{ghsa_id}"
+  ],
+  "notes": [
+    "The fake answer is a dictionary. The request is not seen, so a person must confirm the version and the route from the app's code.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "The project has no uv.lock, so only pytest is installed. If its tests need more, add pinned packages with hashes to requirements.txt beside the case folders."
+  ]
+}

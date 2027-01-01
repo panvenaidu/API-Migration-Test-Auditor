@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "bolens-codeql-publish-linux-finding",
+  "kind": "finding",
+  "candidate_id": "bolens-codeql-publish",
+  "run_ids": [
+    "bolens-codeql-publish-linux-original-1",
+    "bolens-codeql-publish-linux-original-2",
+    "bolens-codeql-publish-linux-original-3",
+    "bolens-codeql-publish-linux-control-1",
+    "bolens-codeql-publish-linux-control-2",
+    "bolens-codeql-publish-linux-control-3",
+    "bolens-codeql-publish-linux-change-1",
+    "bolens-codeql-publish-linux-change-2",
+    "bolens-codeql-publish-linux-change-3"
+  ],
+  "observation": "replay_failed",
+  "evidence": [],
+  "limits": [
+    "Computed from the runs alone. It is not a claim that the project has a bug.",
+    "Each arm ran 3 times.",
+    "The wrapper cannot see the request. A person confirmed the version and route from the code."
+  ],
+  "review": null
+}

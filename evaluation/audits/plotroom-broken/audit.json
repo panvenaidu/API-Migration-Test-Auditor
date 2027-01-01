@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/mgd43b/plotroom",
+  "commit": "e2477dfc5a7039932123298c4bba223513aee326",
+  "source": {
+    "url": "https://codeload.github.com/mgd43b/plotroom/tar.gz/e2477dfc5a7039932123298c4bba223513aee326",
+    "sha256": "bb14702917c798b852b9e7f26bd36344d334a04c2cbeb61223dd94930011bc8f"
+  },
+  "rules": {
+    "github-2026-03-10-pull-merge-commit-sha": "c48a7897b6b7c9c6a7bff8fda8a579793c12876d83c041f9983036c350e83293",
+    "github-2026-03-10-rate-limit-rate": "68e38be8e1599c486b680c74816dada32a17b4291b0b6f72031321d3975385c8"
+  },
+  "files_read": 458,
+  "files_skipped": 30
+}

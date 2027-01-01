@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "bolens-codeql-publish-linux-change-3",
+  "kind": "run",
+  "candidate_id": "bolens-codeql-publish",
+  "arm": "change",
+  "attempt": 3,
+  "input_digests": {
+    "base": "f918b5884cebfd0359e1f1988194bb1cad42348679598ff0a0e190336b465a46",
+    "image": "fc74d22ffd0d5ac395a4b7bdda75a4539758862c49ebf3005647084631e63789",
+    "requirements.txt": "e0b4aca01005d1867f201247b29c4d2345786e83f42437c5caf563f839bf3ef8",
+    "test_native_codeql_publication.py": "cc201585905ebb6b60569641f0a57bc728369e46e54615d5da28875b85b94ade",
+    "auditor_wrap.py": "a10660ddfddadde8fb380b5f7ebf43249118388e3c57ccc60e2daa27ce29c8eb"
+  },
+  "match_count": 1,
+  "outcome": "failed",
+  "duration_seconds": 1.39,
+  "detail": "AssertionError: 'superseded' != 'published'"
+}

@@ -1,0 +1,10 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-15",
+  "reviewer": "Panvee",
+  "approved": "2026-12-23",
+  "minutes": null,
+  "note": "The owner approved the test. An AI assistant prepared the draft and ran the command.",
+  "draft_sha256": "0769976e0f4d548506533b17346224df9a41fb667cda3fdd7fab103edb8836c4",
+  "source_sha256": "bb14702917c798b852b9e7f26bd36344d334a04c2cbeb61223dd94930011bc8f",
+  "requirements_sha256": null
+}

@@ -1,0 +1,440 @@
+"""Find tests whose fake GitHub answers still hold a field that the requested version removed.
+
+Follows docs/detector-spec.md. A project is read without running it: Python files only through
+ast.parse and JSON files only through json.loads. Nothing in the project is imported, executed
+or evaluated.
+
+The detector alerts for a rule when, across the whole project, app code asks for a version on
+or after the rule's version, reads the field and names the route, and a test file still fakes
+the field. The plain-search baseline alerts when any test file contains the field as a word.
+Both read the same files.
+"""
+
+import ast
+import json
+import os
+import re
+import sys
+import warnings
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from auditor.records import Candidate, Rule, SourceLocation, load_record
+
+GITHUB_VERSIONS = ("2022-11-28", "2026-03-10")
+"""Every GitHub REST API version. Versions are dates, so comparing them as strings works."""
+
+MAX_BYTES = 1024 * 1024
+SKIP_FOLDERS = frozenset({".git", "node_modules", "site-packages", ".venv", "venv"})
+TEST_FOLDERS = frozenset({"tests", "test", "fixtures"})
+RULES = Path(__file__).resolve().parents[3] / "rules" / "github"
+
+STATIC_GAP = (
+    "Read without running. The version, route and field read were not observed together "
+    "at run time."
+)
+
+
+@dataclass(frozen=True, order=True)
+class Hit:
+    """One signal: a value found at a line of a file. Paths are relative to the project."""
+
+    path: str
+    line: int
+    value: str
+    test_id: str = ""
+    """For a mock: the test it belongs to, or the file path when it is not inside a test."""
+    test_line: int | None = None
+    """For a mock inside a test function: the line of that function."""
+
+
+@dataclass
+class SourceFile:
+    path: str
+    is_test: bool
+    text: str
+    strings: list[tuple[str, int]] = field(default_factory=list)
+    """Python: every string constant, with its line."""
+    attributes: list[tuple[str, int]] = field(default_factory=list)
+    keys: list[Hit] = field(default_factory=list)
+    """Python: dict literal keys and keyword arguments of calls."""
+    json_values: set[str] = field(default_factory=set)
+    json_keys: set[str] = field(default_factory=set)
+
+    def string_hits(self, wanted: Callable[[str], bool]) -> list[Hit]:
+        """String constants (in JSON, string values) for which wanted is true."""
+        if self.path.endswith(".py"):
+            return [Hit(self.path, line, value) for value, line in self.strings if wanted(value)]
+        return [
+            Hit(self.path, line, value)
+            for value in sorted(filter(wanted, self.json_values))
+            for line in json_lines(self.text, value, key=False)
+        ]
+
+    def key_hits(self, name: str) -> list[Hit]:
+        """Dict keys and keyword arguments (in JSON, object keys) equal to name."""
+        if self.path.endswith(".py"):
+            return [hit for hit in self.keys if hit.value == name]
+        if name not in self.json_keys:
+            return []
+        return [Hit(self.path, line, name, self.path) for line in json_lines(self.text, name)]
+
+
+@dataclass
+class Project:
+    files: list[SourceFile]
+    skipped: list[str]
+    """One sentence for each file that could not be read, for coverage_gaps."""
+
+    def app(self) -> list[SourceFile]:
+        return [file for file in self.files if not file.is_test]
+
+    def tests(self) -> list[SourceFile]:
+        return [file for file in self.files if file.is_test]
+
+
+# Which files are read.
+
+
+def is_test_path(path: str) -> bool:
+    """A test file has a folder named tests, test or fixtures, or a test-like file name."""
+    parts = PurePosixPath(path).parts
+    name = parts[-1]
+    return (
+        any(part in TEST_FOLDERS for part in parts[:-1])
+        or (name.startswith("test_") and name.endswith(".py"))
+        or name.endswith("_test.py")
+        or name == "conftest.py"
+    )
+
+
+def read_project(root: Path) -> Project:
+    """Read every .py and .json file below root, skipping dependency and environment folders."""
+    files: list[SourceFile] = []
+    skipped: list[str] = []
+    for folder, subfolders, names in os.walk(root):
+        subfolders[:] = [
+            name
+            for name in subfolders
+            if name not in SKIP_FOLDERS and not (Path(folder, name) / "pyvenv.cfg").exists()
+        ]
+        for name in names:
+            if name.endswith((".py", ".json")):
+                path = Path(folder, name)
+                relative = path.relative_to(root).as_posix()
+                file, problem = read_file(path, relative)
+                if file is not None:
+                    files.append(file)
+                else:
+                    skipped.append(f"Skipped {relative}: {problem}.")
+    files.sort(key=lambda file: file.path)
+    return Project(files, sorted(skipped))
+
+
+def read_file(path: Path, relative: str) -> tuple[SourceFile | None, str]:
+    """Parse one file without running it, or return why it was skipped."""
+    if path.is_symlink():
+        return None, "it is a symbolic link"
+    try:
+        if path.stat().st_size > MAX_BYTES:
+            return None, "it is larger than 1 MB"
+        text = path.read_bytes().decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return None, "it is not valid UTF-8"
+    except OSError:
+        return None, "it could not be read"
+    file = SourceFile(relative, is_test_path(relative), text)
+    try:
+        if relative.endswith(".py"):
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                tree = ast.parse(text, filename=relative)
+            python_facts(tree, file)
+        else:
+            json_facts(json.loads(text), file)
+    except (SyntaxError, ValueError, RecursionError):
+        return None, "it could not be parsed"
+    return file, ""
+
+
+# Facts gathered from one file. Signals for a rule are picked from these.
+
+
+def python_facts(tree: ast.Module, file: SourceFile) -> None:
+    """Collect string constants, attributes, dict keys and keyword arguments, with lines.
+
+    The literal parts of an f-string are string constants too, so they are collected.
+    Comments are not in the syntax tree, so a field named only in a comment is never seen.
+    """
+    stack: list[tuple[ast.AST, tuple[ast.AST, ...]]] = [(tree, ())]
+    while stack:
+        node, scope = stack.pop()
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            file.strings.append((node.value, node.lineno))
+        elif isinstance(node, ast.Attribute):
+            file.attributes.append((node.attr, node.end_lineno or node.lineno))
+        elif isinstance(node, ast.Dict):
+            for key in node.keys:
+                if isinstance(key, ast.Constant) and isinstance(key.value, str):
+                    file.keys.append(mock_hit(file.path, key.lineno, key.value, scope))
+        elif isinstance(node, ast.Call):
+            for keyword in node.keywords:
+                if keyword.arg is not None:
+                    file.keys.append(mock_hit(file.path, keyword.lineno, keyword.arg, scope))
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
+            scope = (*scope, node)
+        stack.extend((child, scope) for child in ast.iter_child_nodes(node))
+
+
+def mock_hit(path: str, line: int, value: str, scope: tuple[ast.AST, ...]) -> Hit:
+    """Name the test that holds a mock: path::Class::function, or only the path."""
+    for index, node in enumerate(scope):
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef) and node.name.startswith(
+            "test"
+        ):
+            classes = [outer.name for outer in scope[:index] if isinstance(outer, ast.ClassDef)]
+            test_id = "::".join([path, *classes, node.name])
+            return Hit(path, line, value, test_id, node.lineno)
+    return Hit(path, line, value, path)
+
+
+def json_facts(data: Any, file: SourceFile) -> None:
+    """Collect the string values and object keys of a JSON document.
+
+    json.loads gives no lines, so json_lines finds them later, only for values that matter.
+    """
+    values, keys = file.json_values, file.json_keys
+    stack = [data]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, dict):
+            keys.update(item)
+            stack.extend(item.values())
+        elif isinstance(item, list):
+            stack.extend(item)
+        elif isinstance(item, str):
+            values.add(item)
+
+
+def json_lines(text: str, value: str, key: bool = True) -> list[int]:
+    """Lines where value appears as a quoted JSON key (or value). Line 1 if it is never found."""
+    after = r"\s*:" if key else r"(?!\s*:)"
+    lines = []
+    for match in re.finditer(re.escape(json.dumps(value)) + after, text):
+        start = match.start()
+        while start > 0 and text[start - 1] == "\\":
+            start -= 1
+        if (match.start() - start) % 2 == 0:  # the opening quote is not escaped
+            lines.append(text.count("\n", 0, match.start()) + 1)
+    return sorted(set(lines)) or [1]
+
+
+# Signals for one rule.
+
+
+def field_name(field_path: str) -> str:
+    """The last part of a field path, without []: [].merge_commit_sha gives merge_commit_sha."""
+    return field_path.split(".")[-1].replace("[]", "")
+
+
+def route_segment(route: str) -> str:
+    """The last part of a route that is not a {placeholder}: .../pulls/{pull_number} gives pulls."""
+    parts = [part for part in route.split("/") if part and not part.startswith("{")]
+    return parts[-1] if parts else ""
+
+
+def versions(project: Project) -> list[Hit]:
+    """Every GitHub API version in app code, in path and line order."""
+    return sorted(
+        hit for file in project.app() for hit in file.string_hits(lambda s: s in GITHUB_VERSIONS)
+    )
+
+
+def field_reads(project: Project, name: str) -> list[Hit]:
+    """The string "<name>" or an attribute .<name> in app code. JSON files cannot read fields."""
+    return sorted(
+        Hit(file.path, line, value)
+        for file in project.app()
+        if file.path.endswith(".py")
+        for value, line in [*file.strings, *file.attributes]
+        if value == name
+    )
+
+
+def routes(project: Project, segment: str) -> list[Hit]:
+    """String constants in app code that have the segment as a part, split on / and ?."""
+    return sorted(
+        hit
+        for file in project.app()
+        for hit in file.string_hits(lambda s: segment in re.split(r"[/?]", s))
+    )
+
+
+def mocks(project: Project, name: str) -> list[Hit]:
+    """Dict keys, keyword arguments and JSON keys equal to the field, in test files."""
+    return sorted(hit for file in project.tests() for hit in file.key_hits(name))
+
+
+# The detector and the baseline.
+
+
+def repository_name(repository: str) -> str:
+    """The last part of the repository URL, made safe for a record id."""
+    name = repository.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git").lower()
+    return re.sub(r"[^a-z0-9.-]+", "-", name).strip(".-") or "repository"
+
+
+@dataclass(frozen=True)
+class Alert:
+    """The app-code signals behind a rule's alert, shared by all its candidates."""
+
+    rule: Rule
+    field: str
+    version: Hit
+    """The first location of the newest version."""
+    read: Hit
+    """The first field read."""
+    route: Hit
+    segment: str
+
+
+def alerts(project: Project, rules: list[Rule]) -> list[Alert]:
+    """Rules whose version, field read and route are all in app code. Mocks are checked later."""
+    found = versions(project)
+    if not found:
+        return []
+    newest = max(hit.value for hit in found)
+    version = next(hit for hit in found if hit.value == newest)
+    result = []
+    for rule in rules:
+        if newest < rule.api_version:
+            continue
+        segments = sorted({route_segment(match.route) for match in rule.matches})
+        route = next(((s, hit) for s in segments for hit in routes(project, s)), None)
+        for name in sorted({field_name(match.field_path) for match in rule.matches}):
+            reads = field_reads(project, name)
+            if reads and route is not None:
+                result.append(Alert(rule, name, version, reads[0], route[1], route[0]))
+    return result
+
+
+def gaps(project: Project) -> list[str]:
+    """What static reading cannot know, for every candidate of this project."""
+    found = sorted({hit.value for hit in versions(project)})
+    result = [STATIC_GAP, *project.skipped]
+    if len(found) > 1:
+        result.append(
+            f"App code holds more than one version ({', '.join(found)}). "
+            "Some requests may ask for an older one."
+        )
+    return result
+
+
+def detect(project: Project, rules: list[Rule], repository: str, commit: str) -> list[Candidate]:
+    """One candidate for each test mock of a field, for each rule that alerts."""
+    candidates = []
+    numbers = dict.fromkeys((rule.id for rule in rules), 0)
+    for alert in alerts(project, rules):
+        for mock in mocks(project, alert.field):
+            numbers[alert.rule.id] += 1
+            number = numbers[alert.rule.id]
+            candidates.append(candidate(alert, mock, number, repository, commit, gaps(project)))
+    return candidates
+
+
+def candidate(
+    alert: Alert, mock: Hit, number: int, repository: str, commit: str, gaps: list[str]
+) -> Candidate:
+    """Build the Candidate record for one mock, as section 6 of the spec describes."""
+    locations = [
+        SourceLocation(role="mock", path=mock.path, line=mock.line),
+        SourceLocation(role="version_header", path=alert.version.path, line=alert.version.line),
+        SourceLocation(role="field_read", path=alert.read.path, line=alert.read.line),
+    ]
+    if mock.test_line is not None:
+        locations.append(SourceLocation(role="test", path=mock.path, line=mock.test_line))
+    version, name, route = alert.version.value, alert.field, alert.route
+    found = (
+        f"App code asks for {version} and reads {name}, and this test's fake answer still has it."
+    )
+    named = f"App code also names the route part {alert.segment} at {route.path}:{route.line}."
+    return Candidate(
+        kind="candidate",
+        schema_version=1,
+        id=f"{repository_name(repository)}-{alert.rule.id}-{number}",
+        rule_id=alert.rule.id,
+        repository=repository,
+        commit=commit,
+        test_id=mock.test_id,
+        scenario="current_version",
+        observed_version=version,
+        target_version=None,
+        locations=locations,
+        reasons=[found, named],
+        coverage_gaps=gaps,
+    )
+
+
+def baseline(project: Project, rules: list[Rule]) -> dict[str, list[Hit]]:
+    """Plain search: every test file line that holds a rule's field as a whole word.
+
+    The rule alerts when the list is not empty. Written before the detector was scored, and
+    never tuned.
+    """
+    result: dict[str, list[Hit]] = {}
+    for rule in rules:
+        names = sorted({field_name(match.field_path) for match in rule.matches})
+        pattern = re.compile("|".join(rf"\b{re.escape(name)}\b" for name in names))
+        result[rule.id] = [
+            Hit(file.path, number, line.strip())
+            for file in project.tests()
+            for number, line in enumerate(file.text.splitlines(), start=1)
+            if pattern.search(line)
+        ]
+    return result
+
+
+def load_rules(folder: Path) -> list[Rule]:
+    """Load every rule in a folder, such as rules/github."""
+    rules = []
+    for path in sorted(folder.glob("*.json")):
+        record = load_record(path.read_bytes())
+        if not isinstance(record, Rule):
+            raise TypeError(f"{path}: not a rule")
+        rules.append(record)
+    if not rules:
+        raise ValueError(f"{folder}: no rule files")
+    return rules
+
+
+def run(
+    folder: Path,
+    repository: str,
+    commit: str,
+    out: Path,
+    rules_folder: Path = RULES,
+    show_baseline: bool = False,
+) -> int:
+    """The discover command: write one JSON file per candidate and print a count per rule."""
+    if not folder.is_dir():
+        print(f"{folder}: not a folder", file=sys.stderr)
+        return 2
+    if out.is_dir() and any(out.glob("*.json")):
+        print(f"{out}: already holds .json files; use an empty folder", file=sys.stderr)
+        return 2
+    rules = load_rules(rules_folder)
+    project = read_project(folder)
+    candidates = detect(project, rules, repository, commit)
+    out.mkdir(parents=True, exist_ok=True)
+    for candidate in candidates:
+        (out / f"{candidate.id}.json").write_text(candidate.model_dump_json(indent=2) + "\n")
+    for rule in rules:
+        count = sum(candidate.rule_id == rule.id for candidate in candidates)
+        print(f"{rule.id}: {count} candidates")
+    if show_baseline:
+        for rule_id, hits in baseline(project, rules).items():
+            verdict = f"alert, {len(hits)} matching lines" if hits else "no alert"
+            print(f"baseline {rule_id}: {verdict}")
+    return 0

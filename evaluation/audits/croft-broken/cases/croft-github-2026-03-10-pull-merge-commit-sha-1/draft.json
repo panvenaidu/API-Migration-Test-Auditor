@@ -1,0 +1,38 @@
+{
+  "candidate_id": "croft-github-2026-03-10-pull-merge-commit-sha-1",
+  "adapter": "dictionary",
+  "test_id": "scripts/tests/test_release_now.py::Cli::test_prints_the_verdict_and_writes_the_summary",
+  "route": "/repos/{owner}/{repo}/pulls/{pull_number}",
+  "api_version": "2026-03-10",
+  "fake_file": "scripts/tests/test_release_now.py",
+  "fake_line": 185,
+  "reviewed_failure": "'release_now=false\\n' != 'release_now=true\\n'",
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "src",
+  "lockfile_from": null,
+  "requirements": "requirements.txt",
+  "skip_packages": [],
+  "pytest_plugins": [],
+  "test_choices": [
+    "scripts/tests/test_release_now.py::Decide::test_a_maintainer_s_label_on_a_merge_in_the_version_releases",
+    "scripts/tests/test_release_now.py::Decide::test_anyone_else_s_label_is_ignored_and_reported",
+    "scripts/tests/test_release_now.py::Decide::test_a_bot_s_label_is_ignored_without_a_role_lookup",
+    "scripts/tests/test_release_now.py::Decide::test_the_last_application_decides",
+    "scripts/tests/test_release_now.py::Decide::test_a_label_with_no_recorded_application_is_ignored",
+    "scripts/tests/test_release_now.py::Decide::test_a_login_that_is_not_one_reaches_no_url",
+    "scripts/tests/test_release_now.py::Decide::test_a_merge_outside_the_unreleased_versions_does_not_count",
+    "scripts/tests/test_release_now.py::Decide::test_every_page_of_the_listing_is_read",
+    "scripts/tests/test_release_now.py::Decide::test_a_failed_lookup_raises_instead_of_guessing",
+    "scripts/tests/test_release_now.py::Cli::test_prints_the_verdict_and_writes_the_summary"
+  ],
+  "route_choices": [
+    "/repos/{owner}/{repo}/pulls",
+    "/repos/{owner}/{repo}/pulls/{pull_number}"
+  ],
+  "notes": [
+    "The fake answer is a dictionary. The request is not seen, so a person must confirm the version and the route from the app's code.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "The project has no uv.lock, so only pytest is installed. If its tests need more, add pinned packages with hashes to requirements.txt beside the case folders."
+  ]
+}

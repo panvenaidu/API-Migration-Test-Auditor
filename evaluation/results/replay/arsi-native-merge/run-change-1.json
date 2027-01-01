@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "arsi-native-merge-linux-change-1",
+  "kind": "run",
+  "candidate_id": "arsi-native-merge",
+  "arm": "change",
+  "attempt": 1,
+  "input_digests": {
+    "base": "993b1e036f50465fa7767102994ad6553dabf8d483310453015238c5568b45e8",
+    "image": "786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+    "requirements.txt": "e0b4aca01005d1867f201247b29c4d2345786e83f42437c5caf563f839bf3ef8",
+    "test_import_plan.py": "3b319e7d64a68aa480e63c2412f55a4d5c7c9a1a52debdd5d01c8a0509d395dc",
+    "auditor_wrap.py": "a10660ddfddadde8fb380b5f7ebf43249118388e3c57ccc60e2daa27ce29c8eb"
+  },
+  "match_count": 1,
+  "outcome": "failed",
+  "duration_seconds": 1.37,
+  "detail": "self.assertTrue(plan.native_merge)\nE   AssertionError: False is not true"
+}

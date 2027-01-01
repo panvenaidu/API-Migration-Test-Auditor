@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-finding",
+  "kind": "finding",
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-15",
+  "run_ids": [
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-original-1",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-original-2",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-original-3",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-control-1",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-control-2",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-control-3",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-change-1",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-change-2",
+    "plotroom-github-2026-03-10-pull-merge-commit-sha-15-linux-change-3"
+  ],
+  "observation": "replay_failed",
+  "evidence": [
+    {
+      "claim": "The test that ran: tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll",
+      "url": "https://github.com/mgd43b/plotroom/blob/e2477dfc5a7039932123298c4bba223513aee326/tests/test_merge_audit_and_commit_reads.py#L442"
+    },
+    {
+      "claim": "_Recording uses Merging.handle from tests/test_outside_merge.py",
+      "url": "https://github.com/mgd43b/plotroom/blob/e2477dfc5a7039932123298c4bba223513aee326/tests/test_merge_audit_and_commit_reads.py#L430"
+    },
+    {
+      "claim": "test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll uses _Recording",
+      "url": "https://github.com/mgd43b/plotroom/blob/e2477dfc5a7039932123298c4bba223513aee326/tests/test_merge_audit_and_commit_reads.py#L442"
+    }
+  ],
+  "limits": [
+    "Computed from the runs alone. It is not a claim that the project has a bug.",
+    "Each arm ran 3 times."
+  ],
+  "review": null
+}

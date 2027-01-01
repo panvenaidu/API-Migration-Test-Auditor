@@ -1,0 +1,32 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-2",
+  "adapter": null,
+  "test_id": "tests/test_controller_fixture_merge.py::test_delayed_merge_sha_preserves_gated_observation",
+  "route": null,
+  "api_version": "2026-03-10",
+  "fake_file": "tests/test_controller_fixture_merge.py",
+  "fake_line": 364,
+  "reviewed_failure": null,
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "src",
+  "lockfile_from": "base",
+  "requirements": null,
+  "skip_packages": [
+    "pywin32"
+  ],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "test_choices": [
+    "tests/test_controller_fixture_merge.py::test_delayed_merge_sha_preserves_gated_observation"
+  ],
+  "route_choices": [
+    "/repos/{owner}/{repo}/pulls",
+    "/repos/{owner}/{repo}/pulls/{pull_number}"
+  ],
+  "notes": [
+    "The tool cannot change this kind of fake answer yet.",
+    "Left out, because they have no Linux wheel: pywin32."
+  ]
+}

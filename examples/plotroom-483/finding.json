@@ -1,0 +1,31 @@
+{
+  "kind": "finding",
+  "schema_version": 1,
+  "id": "plotroom-483-finding",
+  "candidate_id": "plotroom-483-webhook-read",
+  "run_ids": [
+    "plotroom-483-original-1",
+    "plotroom-483-control-1",
+    "plotroom-483-change-1"
+  ],
+  "observation": "replay_failed",
+  "evidence": [
+    {
+      "claim": "GitHub removed merge_commit_sha from pull request responses in 2026-03-10.",
+      "url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes"
+    },
+    {
+      "claim": "The mock still returned the removed field.",
+      "url": "https://github.com/mgd43b/plotroom/blob/e2477dfc5a7039932123298c4bba223513aee326/tests/test_outside_merge.py#L450-L455"
+    },
+    {
+      "claim": "The upstream fix handles the missing field.",
+      "url": "https://github.com/mgd43b/plotroom/pull/483"
+    }
+  ],
+  "limits": [
+    "Known historical case, chosen with knowledge of the fix. Exclude it from accuracy results.",
+    "Each arm was recorded once on macOS. The Linux replay runs each arm 3 times."
+  ],
+  "review": null
+}

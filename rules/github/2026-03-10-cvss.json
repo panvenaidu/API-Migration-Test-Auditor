@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "github-2026-03-10-cvss",
+  "kind": "rule",
+  "provider": "github",
+  "api_version": "2026-03-10",
+  "change": "response_field_removed",
+  "summary": "cvss is removed from the answers of 13 endpoints. GitHub's note 19: Deprecate `cvss` property in favor of `cvss_severities` for advisory APIs.",
+  "matches": [
+    {
+      "method": "GET",
+      "route": "/advisories",
+      "status": 200,
+      "field_path": "[].cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/advisories/{ghsa_id}",
+      "status": 200,
+      "field_path": "cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/enterprises/{enterprise}/dependabot/alerts",
+      "status": 200,
+      "field_path": "[].security_advisory.cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/orgs/{org}/dependabot/alerts",
+      "status": 200,
+      "field_path": "[].security_advisory.cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/orgs/{org}/security-advisories",
+      "status": 200,
+      "field_path": "[].cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/dependabot/alerts",
+      "status": 200,
+      "field_path": "[].security_advisory.cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/dependabot/alerts/{alert_number}",
+      "status": 200,
+      "field_path": "security_advisory.cvss"
+    },
+    {
+      "method": "PATCH",
+      "route": "/repos/{owner}/{repo}/dependabot/alerts/{alert_number}",
+      "status": 200,
+      "field_path": "security_advisory.cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/security-advisories",
+      "status": 200,
+      "field_path": "[].cvss"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/security-advisories",
+      "status": 201,
+      "field_path": "cvss"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/security-advisories/reports",
+      "status": 201,
+      "field_path": "cvss"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/security-advisories/{ghsa_id}",
+      "status": 200,
+      "field_path": "cvss"
+    },
+    {
+      "method": "PATCH",
+      "route": "/repos/{owner}/{repo}/security-advisories/{ghsa_id}",
+      "status": 200,
+      "field_path": "cvss"
+    }
+  ],
+  "citation": {
+    "url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+    "source_url": "https://raw.githubusercontent.com/github/docs/c31498743de93403add24bf4f5ffcfe7812433c4/data/reusables/rest-api/breaking-changes-changelog.md",
+    "source_sha256": "ab235ce3e08569c21c29dae02ad143237b9654073775a69ab04742b76153afe1",
+    "retrieved": "2026-12-23"
+  },
+  "positive_example": {
+    "description": "Made-up example, not taken from a real project. A mock for the new version still returns the removed field.",
+    "method": "GET",
+    "path": "/advisories/1",
+    "api_version": "2026-03-10",
+    "status": 200,
+    "body": {
+      "cvss": {
+        "vector_string": "example",
+        "score": 1
+      }
+    }
+  },
+  "near_miss": {
+    "description": "Made-up example, not taken from a real project. Same response, but the client requests the older version that still has the field.",
+    "method": "GET",
+    "path": "/advisories/1",
+    "api_version": "2022-11-28",
+    "status": 200,
+    "body": {
+      "cvss": {
+        "vector_string": "example",
+        "score": 1
+      }
+    }
+  },
+  "limits": [
+    "Endpoints and field paths come from comparing GitHub's API files for 2022-11-28 and 2026-03-10. The exact files and all differences are in evaluation/api-files/comparison.json.",
+    "Covers answers only, not requests that send cvss, and no webhook messages.",
+    "No real project was used to write this rule. Both examples are made up."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "ogayn-github-2026-03-10-cvss-1-linux-control-1",
+  "kind": "run",
+  "candidate_id": "ogayn-github-2026-03-10-cvss-1",
+  "arm": "control",
+  "attempt": 1,
+  "input_digests": {
+    "base": "e111883c7a9b10a04c42b4cdc6f77d36ceb2d85971614a65358bd6632e15dc0c",
+    "image": "59ce5371bb6eb927616f5882ac7a38a9230df547ef128c25f2e52327c2639fc6",
+    "requirements.txt": "fd3563baaea2d4eb378696bfb0d6b227375962340a5785c4195c60396eb36f82",
+    "auditor_http_answers.py": "858786bda1850fd861cf7bfaa0c53c98e8dda1263b18ec7f3d5f05d1f7689abf"
+  },
+  "match_count": 1,
+  "outcome": "passed",
+  "duration_seconds": 1.79,
+  "detail": null
+}

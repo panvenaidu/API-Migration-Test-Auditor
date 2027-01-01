@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "plotroom-483-webhook-read-linux-original-2",
+  "kind": "run",
+  "candidate_id": "plotroom-483-webhook-read",
+  "arm": "original",
+  "attempt": 2,
+  "input_digests": {
+    "base": "bb14702917c798b852b9e7f26bd36344d334a04c2cbeb61223dd94930011bc8f",
+    "image": "fc74d22ffd0d5ac395a4b7bdda75a4539758862c49ebf3005647084631e63789",
+    "requirements.txt": "859db434aed2db0910bde40af30a036e5bf192664fef4d429c9b9db42f66e5d9"
+  },
+  "match_count": null,
+  "outcome": "passed",
+  "duration_seconds": 4.04,
+  "detail": null
+}

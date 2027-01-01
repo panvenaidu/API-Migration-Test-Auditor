@@ -1,0 +1,8 @@
+--- tests/scanners/test_ghsa_scanner.py
++++ wrapped
+@@ -35 +35 @@
+-    {
++    __import__("auditor_wrap").answer({
+@@ -62 +62 @@
+-    }
++    })

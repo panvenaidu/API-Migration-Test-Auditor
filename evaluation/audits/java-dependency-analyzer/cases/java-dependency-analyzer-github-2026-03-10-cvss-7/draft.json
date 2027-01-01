@@ -1,0 +1,43 @@
+{
+  "candidate_id": "java-dependency-analyzer-github-2026-03-10-cvss-7",
+  "adapter": "dictionary",
+  "test_id": null,
+  "route": null,
+  "api_version": "2026-03-10",
+  "api_host": "api.github.com",
+  "fake_file": "tests/test_cli.py",
+  "fake_line": 36,
+  "reviewed_failure": null,
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "in_place",
+  "lockfile_from": null,
+  "requirements": "requirements.txt",
+  "skip_packages": [],
+  "pytest_plugins": [],
+  "test_choices": [
+    "tests/test_cli.py::TestMavenSubcommand::test_osv_not_called_when_ghsa_finds_results",
+    "tests/test_cli.py::TestGradleSubcommand::test_exit_code_10_when_vulnerabilities_found",
+    "tests/test_cli.py::TestSbomSubcommand::test_sbom_exit_code_10_when_vulnerabilities_found",
+    "tests/test_cli.py::TestJarSubcommand::test_jar_list_creates_report",
+    "tests/test_cli.py::TestJarSubcommand::test_jar_option_scans_single_jar",
+    "tests/test_cli.py::TestJarSubcommand::test_jar_exit_code_10_when_vulnerabilities_found"
+  ],
+  "route_choices": [
+    "/advisories",
+    "/advisories/{ghsa_id}",
+    "/enterprises/{enterprise}/dependabot/alerts",
+    "/orgs/{org}/dependabot/alerts",
+    "/orgs/{org}/security-advisories",
+    "/repos/{owner}/{repo}/dependabot/alerts",
+    "/repos/{owner}/{repo}/dependabot/alerts/{alert_number}",
+    "/repos/{owner}/{repo}/security-advisories",
+    "/repos/{owner}/{repo}/security-advisories/reports",
+    "/repos/{owner}/{repo}/security-advisories/{ghsa_id}"
+  ],
+  "notes": [
+    "The fake answer is a dictionary. The request is not seen, so a person must confirm the version and the route from the app's code.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "The project has no uv.lock, so only pytest is installed. If its tests need more, add pinned packages with hashes to requirements.txt beside the case folders."
+  ]
+}

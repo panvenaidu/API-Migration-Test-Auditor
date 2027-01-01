@@ -1,0 +1,125 @@
+{
+  "method": "model",
+  "model": "qwen3.5:9b",
+  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "ollama": "0.32.13",
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "num_predict": 400
+  },
+  "rules_sha256": "f42b74fe0b1323caa7a0ec3000f01c35eb7fe29d2a6b433bff06d24ac95c761c",
+  "cases": {
+    "arsi": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "b9f5e34934bcc6eefbcf13c2b19ba87c0d8e01a7164c8749dcce01a4bfd5ff5d",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "It compares `merge_commit_sha` from the `original` object to the first element of `outer` and the first element of `batch`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "This comparison is part of a condition that must be true for the function to return `True`.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "bolens": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "8eda96bdf0a35eeccb4209eba9435592bc3557ad37100144353de728c3de6e8b",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code retrieves the `merge_commit_sha` from the pull request data and stores it in the variable `merge`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "It then checks if this value is not `None` and validates that it is a string matching the expected SHA format before using it to compare against the analysis commit.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "croft-broken": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "e821d6e1f40cecb54793a959a0ecac0963e2ced3ca83bcabfce80b45a726b935",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "It checks whether the `merge_commit_sha` is present in the set of commits named `shipped`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "If it is not found there, the loop skips processing that pull request.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "java-dependency-analyzer": {
+      "verdict": "no_regression_observed",
+      "evidence_sha256": "4a6aba223d7060946830ca2ca14fa1ceaf042bc82a7002f4bccc16b01aa1e05c",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "It retrieves the `score` from the `cvss` field as a fallback option when no other severity labels or modern CVSS scores are found.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "If that retrieved score is not `None`, it converts the value to a string and returns it as the final severity result.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "ogayn": {
+      "verdict": "no_regression_observed",
+      "evidence_sha256": "d8b9ad4b01bf9e2785b7e81092dd3622fe5eb00e3343c3f5917127fcffcded7d",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code retrieves the `cvss` value from the `advisory` dictionary and stores it in the `source_record` dictionary.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "This stored value is then included inside the `payload_json` field of the returned `RawEventInput` object.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    }
+  }
+}

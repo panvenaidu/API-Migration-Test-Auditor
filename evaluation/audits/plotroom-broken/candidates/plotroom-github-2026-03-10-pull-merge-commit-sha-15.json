@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "plotroom-github-2026-03-10-pull-merge-commit-sha-15",
+  "kind": "candidate",
+  "rule_id": "github-2026-03-10-pull-merge-commit-sha",
+  "repository": "https://github.com/mgd43b/plotroom",
+  "commit": "e2477dfc5a7039932123298c4bba223513aee326",
+  "test_id": "tests/test_outside_merge.py",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "mock",
+      "path": "tests/test_outside_merge.py",
+      "line": 453
+    },
+    {
+      "role": "version_header",
+      "path": "scripts/github_fixture_branch_update.py",
+      "line": 472
+    },
+    {
+      "role": "field_read",
+      "path": "src/plotroom/adapters/store_sqlite/github_sql.py",
+      "line": 153
+    }
+  ],
+  "reasons": [
+    "App code asks for 2026-03-10 and reads merge_commit_sha, and this test's fake answer still has it.",
+    "App code also names the route part pulls at scripts/github_fixture_branch_update.py:134."
+  ],
+  "coverage_gaps": [
+    "Read without running. The version, route and field read were not observed together at run time.",
+    "Skipped deploy/chart_release.py: it could not be parsed.",
+    "Skipped deploy/epic_two_archived.py: it could not be parsed.",
+    "Skipped deploy/epic_two_mirrors.py: it could not be parsed.",
+    "Skipped scripts/github_fixture_acceptance.py: it could not be parsed.",
+    "Skipped scripts/github_fixture_atomic_update.py: it could not be parsed.",
+    "Skipped spikes/claude-session-state/probe.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/claude_desktop.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/embedding_http.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/__init__.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/app_credential.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/budget.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/ci.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/details.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/junit.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/kodus_review.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/read.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/ticket_tree.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/github/webhook.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/mcp/checkout.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/mcp/proxy.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/work_items_bmad.py: it could not be parsed.",
+    "Skipped src/plotroom/adapters/work_items_github_issues.py: it could not be parsed.",
+    "Skipped src/plotroom/app/config.py: it could not be parsed.",
+    "Skipped src/plotroom/app/daemon_start.py: it could not be parsed.",
+    "Skipped src/plotroom/app/portfile.py: it could not be parsed.",
+    "Skipped src/plotroom/app/runtime.py: it could not be parsed.",
+    "Skipped src/plotroom/app/serve.py: it could not be parsed.",
+    "Skipped src/plotroom/app/tokens.py: it could not be parsed.",
+    "Skipped src/plotroom/core/ledger.py: it could not be parsed.",
+    "Skipped src/plotroom/core/roles.py: it could not be parsed.",
+    "App code holds more than one version (2022-11-28, 2026-03-10). Some requests may ask for an older one."
+  ]
+}

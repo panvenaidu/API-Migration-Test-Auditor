@@ -1,0 +1,35 @@
+{
+  "about": "What a full answer must say, written on 24 December 2026 after the freeze (commit bcce0eb) and before the test run. An answer covers a point if a reader learns it from the words. A quoted line of code alone does not count. A missing detail is fine if the main effect is right.",
+  "cases": {
+    "arsi": {
+      "change": "Names the removed field and the version that removed it.",
+      "use": "The value must equal the first item of `outer` and the one commit in `batch`. This is one of the conditions for calling the last merge an outer merge.",
+      "result": "Says the test failed only without the field, and passes today because the fake answer still has it.",
+      "next": "Tells the person to look at this app line without the field, and names no replacement that the note does not give."
+    },
+    "bolens": {
+      "change": "Names the removed field and the version that removed it.",
+      "use": "The value must equal the commit that was analysed. If not, the function returns None, so there is no current target.",
+      "result": "Says the test failed only without the field, and passes today because the fake answer still has it.",
+      "next": "Tells the person to look at this app line without the field, and names no replacement that the note does not give."
+    },
+    "croft-broken": {
+      "change": "Names the removed field and the version that removed it.",
+      "use": "The value is looked up in the shipped commits. If it is not there, the pull request is skipped, so its release label does not count.",
+      "result": "Says the test failed only without the field, and passes today because the fake answer still has it.",
+      "next": "Tells the person to look at this app line without the field, and names no replacement that the note does not give."
+    },
+    "java-dependency-analyzer": {
+      "change": "Names the removed field and the version that removed it.",
+      "use": "Its score is the severity only if the label and the newer `cvss_severities` scores give nothing.",
+      "result": "Says the test passes with and without the field, and that this is about one test only.",
+      "next": "Says to update the fake answer, and names `cvss_severities` as the new field."
+    },
+    "ogayn": {
+      "change": "Names the removed field and the version that removed it.",
+      "use": "The value is copied into a record of the advisory that is kept in the payload. Nothing is decided with it here.",
+      "result": "Says the test passes with and without the field, and that this is about one test only.",
+      "next": "Says to update the fake answer, and names `cvss_severities` as the new field."
+    }
+  }
+}

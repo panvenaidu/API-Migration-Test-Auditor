@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "plotroom-github-2026-03-10-pull-merge-commit-sha-11-linux-original-1",
+  "kind": "run",
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-11",
+  "arm": "original",
+  "attempt": 1,
+  "input_digests": {
+    "base": "cfe21149b6625a511d3a966f1fbce837a85eb0c4d6e1fba20468ee0726aa8871",
+    "image": "3a0d9b6b5d8b9059aca9b82ee7660b5f558b71fe764b94dea294549e88287bcf",
+    "requirements.txt": "313ece81a690ad27926fe6e680ac4975533377c8615d6b08a278cc41d9b0ea39"
+  },
+  "match_count": null,
+  "outcome": "passed",
+  "duration_seconds": 6.01,
+  "detail": null
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-finding",
+  "kind": "finding",
+  "candidate_id": "java-dependency-analyzer-github-2026-03-10-cvss-1",
+  "run_ids": [
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-original-1",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-original-2",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-original-3",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-control-1",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-control-2",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-control-3",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-change-1",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-change-2",
+    "java-dependency-analyzer-github-2026-03-10-cvss-1-linux-change-3"
+  ],
+  "observation": "no_regression_observed",
+  "evidence": [
+    {
+      "claim": "The test that ran: tests/scanners/test_ghsa_scanner.py::TestGhsaScanner::test_scan_returns_vulnerabilities",
+      "url": "https://github.com/rcw3bb/java-dependency-analyzer/blob/842d9be7ad25dd79be20cab28b40f5a2df45416b/tests/scanners/test_ghsa_scanner.py#L71"
+    }
+  ],
+  "limits": [
+    "Computed from the runs alone. It is not a claim that the project has a bug.",
+    "Each arm ran 3 times.",
+    "The wrapper cannot see the request. A person confirmed the version and route from the code.",
+    "The wrapper counts how often the fake answer was built, not whether the app used it. It also cannot tell whether the app then looked for the value somewhere else. If it did, a failure may come from this fake answer and not from the app."
+  ],
+  "review": null
+}

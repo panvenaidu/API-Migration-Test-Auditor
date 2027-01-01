@@ -1,0 +1,40 @@
+{
+  "kind": "candidate",
+  "schema_version": 1,
+  "id": "bolens-codeql-publish",
+  "rule_id": "github-2026-03-10-pull-merge-commit-sha",
+  "repository": "https://github.com/bolens/.github",
+  "commit": "1d8d4be6a6f12fcadfa03059ed05bed52868203d",
+  "test_id": "tests/test_native_codeql_publication.py::PublicationTests::test_successful_analysis_publishes_even_when_unrelated_pipeline_check_failed",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "test",
+      "path": "tests/test_native_codeql_publication.py",
+      "line": 78
+    },
+    {
+      "role": "mock",
+      "path": "tests/test_native_codeql_publication.py",
+      "line": 40
+    },
+    {
+      "role": "version_header",
+      "path": "scripts/publish-native-codeql.py",
+      "line": 54
+    },
+    {
+      "role": "field_read",
+      "path": "scripts/publish-native-codeql.py",
+      "line": 177
+    }
+  ],
+  "reasons": [
+    "The script asks for 2026-03-10 and compares merge_commit_sha, which the fake answer still returns."
+  ],
+  "coverage_gaps": [
+    "Selected by hand. The version and route were read from the code, not observed at run time."
+  ]
+}

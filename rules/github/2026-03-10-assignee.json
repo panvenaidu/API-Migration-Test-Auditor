@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "id": "github-2026-03-10-assignee",
+  "kind": "rule",
+  "provider": "github",
+  "api_version": "2026-03-10",
+  "change": "response_field_removed",
+  "summary": "assignee is removed from the answers of 48 endpoints. GitHub's note 24: Remove deprecated singular \"assignee\" field from Issue and Pull Request endpoints.",
+  "matches": [
+    {
+      "method": "GET",
+      "route": "/events",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/issues",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/networks/{owner}/{repo}/events",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/orgs/{org}/events",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/orgs/{org}/issues",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/orgs/{org}/projectsV2/{project_number}/drafts",
+      "status": 201,
+      "field_path": "content.assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/orgs/{org}/projectsV2/{project_number}/items",
+      "status": 201,
+      "field_path": "content.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}",
+      "status": 200,
+      "field_path": "linked_pull_requests.[].assignee"
+    },
+    {
+      "method": "PATCH",
+      "route": "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}",
+      "status": 200,
+      "field_path": "linked_pull_requests.[].assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/commits/{commit_sha}/pulls",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/events",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/issues",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/events",
+      "status": 200,
+      "field_path": "[].issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/events/{event_id}",
+      "status": 200,
+      "field_path": "issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "PATCH",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "DELETE",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/assignees",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/assignees",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "DELETE",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by/{issue_id}",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/parent",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/relates_to",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/relates_to",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "DELETE",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "DELETE",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/sub_issue",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "PATCH",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/sub_issues/priority",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/issues/{issue_number}/timeline",
+      "status": 200,
+      "field_path": "[].source.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/pulls",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/pulls",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/repos/{owner}/{repo}/pulls/{pull_number}",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "PATCH",
+      "route": "/repos/{owner}/{repo}/pulls/{pull_number}",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "DELETE",
+      "route": "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers",
+      "status": 200,
+      "field_path": "assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest",
+      "status": 201,
+      "field_path": "assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/search/issues",
+      "status": 200,
+      "field_path": "items.[].assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/user/issues",
+      "status": 200,
+      "field_path": "[].assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/user/{user_id}/projectsV2/{project_number}/drafts",
+      "status": 201,
+      "field_path": "content.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/users/{username}/events",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/users/{username}/events/orgs/{org}",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/users/{username}/events/public",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "POST",
+      "route": "/users/{username}/projectsV2/{project_number}/items",
+      "status": 201,
+      "field_path": "content.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/users/{username}/received_events",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    },
+    {
+      "method": "GET",
+      "route": "/users/{username}/received_events/public",
+      "status": 200,
+      "field_path": "[].payload.issue.assignee"
+    }
+  ],
+  "citation": {
+    "url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+    "source_url": "https://raw.githubusercontent.com/github/docs/c31498743de93403add24bf4f5ffcfe7812433c4/data/reusables/rest-api/breaking-changes-changelog.md",
+    "source_sha256": "ab235ce3e08569c21c29dae02ad143237b9654073775a69ab04742b76153afe1",
+    "retrieved": "2026-12-23"
+  },
+  "positive_example": {
+    "description": "Made-up example, not taken from a real project. A mock for the new version still returns the removed field.",
+    "method": "GET",
+    "path": "/repos/owner/repo/pulls/1",
+    "api_version": "2026-03-10",
+    "status": 200,
+    "body": {
+      "assignee": {
+        "login": "example",
+        "id": 1
+      }
+    }
+  },
+  "near_miss": {
+    "description": "Made-up example, not taken from a real project. Same response, but the client requests the older version that still has the field.",
+    "method": "GET",
+    "path": "/repos/owner/repo/pulls/1",
+    "api_version": "2022-11-28",
+    "status": 200,
+    "body": {
+      "assignee": {
+        "login": "example",
+        "id": 1
+      }
+    }
+  },
+  "limits": [
+    "Endpoints and field paths come from comparing GitHub's API files for 2022-11-28 and 2026-03-10. The exact files and all differences are in evaluation/api-files/comparison.json.",
+    "Covers answers only, not requests that send assignee, and no webhook messages.",
+    "No real project was used to write this rule. Both examples are made up.",
+    "6 endpoints covered here: only the API files show the removal, and GitHub's change note does not list it.",
+    "12 answers still have a field called assignee in another place. A fake with it there is right."
+  ]
+}

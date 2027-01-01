@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "arsi-native-merge-linux-finding",
+  "kind": "finding",
+  "candidate_id": "arsi-native-merge",
+  "run_ids": [
+    "arsi-native-merge-linux-original-1",
+    "arsi-native-merge-linux-original-2",
+    "arsi-native-merge-linux-original-3",
+    "arsi-native-merge-linux-control-1",
+    "arsi-native-merge-linux-control-2",
+    "arsi-native-merge-linux-control-3",
+    "arsi-native-merge-linux-change-1",
+    "arsi-native-merge-linux-change-2",
+    "arsi-native-merge-linux-change-3"
+  ],
+  "observation": "replay_failed",
+  "evidence": [],
+  "limits": [
+    "Computed from the runs alone. It is not a claim that the project has a bug.",
+    "Each arm ran 3 times.",
+    "The wrapper cannot see the request. A person confirmed the version and route from the code."
+  ],
+  "review": null
+}

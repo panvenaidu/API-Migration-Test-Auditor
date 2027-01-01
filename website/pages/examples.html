@@ -1,0 +1,40 @@
+<!-- title: Examples · API Migration Test Auditor -->
+<!-- description: Two real open source projects, step by step: the passing test, the outdated fake answer, the API change, the replay and the evidence. -->
+<section class="title">
+<h1>Real examples</h1>
+<p class="lead">Two public open source projects, each at a saved version from before its maintainers fixed the problem. Both tests passed. Each replay reproduced the failure that the test was hiding.</p>
+</section>
+
+<section class="band" id="croft">
+<h2>croft: a “release now” label was ignored</h2>
+<p class="intro">A script in croft decides if a release should happen now. Its test sends a fake GitHub answer about a pull request.</p>
+<ol class="path">
+<li><h3>The passing test</h3><p>The <a href="{{croft_test}}">test</a> expects <code>release_now=true</code>, and gets it.</p><p class="who">{{croft_original}}</p></li>
+<li><h3>The outdated fake</h3><p>Its <a href="{{croft_mock}}">fake pull request</a> still has <code>merge_commit_sha</code>.</p><p class="who">In the test file</p></li>
+<li><h3>The API change</h3><p>The app <a href="{{croft_version}}">asks for version 2026-03-10</a>. <a href="https://docs.github.com/en/rest/about-the-rest-api/breaking-changes">GitHub removed</a> that field from pull request answers in it. The app <a href="{{croft_read}}">still reads the field</a>.</p><p class="who">GitHub’s change note</p></li>
+<li><h3>The control run</h3><p>The fake answer goes through the tool, and nothing is removed. The test still passes, so the tool itself breaks nothing.</p><p class="who">{{croft_control}}</p></li>
+<li><h3>Without the field</h3><p>Only that field is taken out. The test fails: <code>{{croft_failure}}</code></p><p class="who">{{croft_change}}</p></li>
+</ol>
+<p><strong class="{{croft_tone}}">{{croft_verdict}}.</strong> The app looks for the merge commit among the commits it ships. Without the value it skips the pull request, so in this test the maintainer’s label has no effect. The maintainers <a href="https://github.com/vitali87/croft/commit/93f157ab3e1f34cb969ba6cd2976c9e98405069c">fixed it</a>.</p>
+<p><a href="{{croft_report}}">The full report, with all its evidence</a> (commit <code>{{croft_commit}}</code>)</p>
+</section>
+
+<section class="band" id="plotroom">
+<h2>Plotroom: a finished merge got no review</h2>
+<p class="intro">Plotroom fakes GitHub at the level of web requests, with HTTPX. Its test expects that a merge gets a review.</p>
+<ol class="path">
+<li><h3>The passing test</h3><p>The <a href="{{plotroom_test}}">test</a> passes as it is written.</p><p class="who">{{plotroom_original}}</p></li>
+<li><h3>The outdated fake</h3><p>Its <a href="{{plotroom_mock}}">fake GitHub</a> still sends <code>merge_commit_sha</code>.</p><p class="who">In the tests</p></li>
+<li><h3>The API change</h3><p>The app <a href="{{plotroom_version}}">asks for version 2026-03-10</a>, which no longer sends that field in pull request answers.</p><p class="who">GitHub’s change note</p></li>
+<li><h3>The control run</h3><p>Through the tool, with nothing removed.</p><p class="who">{{plotroom_control}}</p></li>
+<li><h3>Without the field</h3><p>The expected review is missing: <code>{{plotroom_failure}}</code></p><p class="who">{{plotroom_change}}</p></li>
+</ol>
+<p><strong class="{{plotroom_tone}}">{{plotroom_verdict}}.</strong> In this test, a merge that should get one review got none. The project’s own new tests agree: they failed on the old app and passed on the fixed one. The maintainers <a href="https://github.com/mgd43b/plotroom/pull/483">fixed it</a>.</p>
+<p><a href="{{plotroom_report}}">The full report, with all its evidence</a> (commit <code>{{plotroom_commit}}</code>)</p>
+</section>
+
+<section class="band">
+<h2>What an example shows</h2>
+<p>“Failure shown” means that a test passed only because its fake answer still had a removed field. By itself it is not proof of a bug in the app. In these two cases the maintainers had already fixed the problem, and the tool only reproduced it. We did not find or report these bugs. Both projects may have changed since the saved version.</p>
+<p><a href="results.html">All saved replays, including the ones where the test should pass</a></p>
+</section>

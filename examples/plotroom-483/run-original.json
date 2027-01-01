@@ -1,0 +1,15 @@
+{
+  "kind": "run",
+  "schema_version": 1,
+  "id": "plotroom-483-original-1",
+  "candidate_id": "plotroom-483-webhook-read",
+  "arm": "original",
+  "attempt": 1,
+  "input_digests": {
+    "base.tar.gz": "bb14702917c798b852b9e7f26bd36344d334a04c2cbeb61223dd94930011bc8f"
+  },
+  "match_count": null,
+  "outcome": "passed",
+  "duration_seconds": 0.28,
+  "detail": null
+}

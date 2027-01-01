@@ -1,0 +1,74 @@
+[project]
+name = "api-migration-test-auditor"
+version = "0.1.0"
+description = "Find passing tests that hide API migration bugs behind outdated mock responses."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["idna>=3.22,<4", "pydantic>=2.11,<3"]
+authors = [{ name = "Panvee Naidu" }]
+keywords = ["api-testing", "api-migration", "github-api", "mock", "static-analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://api-migration-test-auditor.vercel.app/"
+Demo = "https://api-migration-test-auditor-demo.vercel.app/"
+Repository = "https://github.com/panvenaidu/API-Migration-Test-Auditor"
+Issues = "https://github.com/panvenaidu/API-Migration-Test-Auditor/issues"
+
+[project.scripts]
+auditor = "auditor.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<0.29",
+    "pytest>=8",
+    "ruff>=0.12",
+]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+dev-mode-dirs = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auditor"]
+
+# An installed copy has no repository around it, so it needs its own copy of these files.
+# src/auditor/shipped.py finds them.
+[tool.hatch.build.targets.wheel.force-include]
+"rules/github" = "auditor/shipped/rules/github"
+"evaluation/retrieval/notes.json" = "auditor/shipped/evaluation/retrieval/notes.json"
+"cases/requirements.txt" = "auditor/shipped/cases/requirements.txt"
+
+# The source package holds only what the build needs. By default it would take the whole
+# repository, with our working notes and the evaluation.
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src/auditor",
+    "rules/github",
+    "evaluation/retrieval/notes.json",
+    "cases/requirements.txt",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+# Some files also run inside replay containers, where Python may be older than ours.
+target-version = "py312"
+# Historical cases are preserved byte for byte.
+extend-exclude = ["cases"]
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]

@@ -1,0 +1,40 @@
+{
+  "kind": "candidate",
+  "schema_version": 1,
+  "id": "croft-release-label",
+  "rule_id": "github-2026-03-10-pull-merge-commit-sha",
+  "repository": "https://github.com/vitali87/croft",
+  "commit": "b0a633b261b9b9160eba612bd1351ab847433c5b",
+  "test_id": "scripts/tests/test_release_now.py::Cli::test_prints_the_verdict_and_writes_the_summary",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "test",
+      "path": "scripts/tests/test_release_now.py",
+      "line": 328
+    },
+    {
+      "role": "mock",
+      "path": "scripts/tests/test_release_now.py",
+      "line": 185
+    },
+    {
+      "role": "version_header",
+      "path": "scripts/release_now.py",
+      "line": 57
+    },
+    {
+      "role": "field_read",
+      "path": "scripts/release_now.py",
+      "line": 201
+    }
+  ],
+  "reasons": [
+    "The script asks for 2026-03-10 and compares merge_commit_sha, which the fake answer still returns."
+  ],
+  "coverage_gaps": [
+    "Selected by hand. The version and route were read from the code, not observed at run time."
+  ]
+}

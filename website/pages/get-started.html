@@ -1,0 +1,91 @@
+<!-- title: Get started · API Migration Test Auditor -->
+<!-- description: Requirements, installation, quick start, example output, configuration and limits of the API Migration Test Auditor. -->
+<section class="title">
+<h1>Get started</h1>
+<p class="lead">Point it at a GitHub project at one commit, with Python code and tests that pytest can run. It lists the fake answers that are out of date, without running any of the project’s code.</p>
+</section>
+
+<section class="band">
+<h2>Requirements</h2>
+<table>
+<tr><th scope="col">To do this</th><th scope="col">You need</th></tr>
+<tr><th scope="row">Find outdated fake answers</th><td>macOS or Linux, git, <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, Python 3.14 or newer (uv can get it), and a network connection</td></tr>
+<tr><th scope="row">Replay a test</th><td>Also x86-64 Linux with Docker</td></tr>
+<tr><th scope="row">AI explanations (optional)</th><td><a href="https://ollama.com">Ollama</a> with the model <code>qwen3.5:9b</code>, a 6.6 GB download</td></tr>
+</table>
+<h2 class="next">Install</h2>
+{{install}}
+</section>
+
+<section class="band">
+<h2>Quick start</h2>
+<p class="intro">This reads croft, from before it fixed its bug. It needs no Docker and no AI.</p>
+<pre><code>auditor audit work/croft --repository https://github.com/vitali87/croft --commit b0a633b261b9b9160eba612bd1351ab847433c5b</code></pre>
+<p>It prints:</p>
+<pre><code>croft-github-2026-03-10-pull-merge-commit-sha-1: suspected. A person must fill in: test_id, route.
+report: work/croft/report.html</code></pre>
+<p>Open <code>work/croft/report.html</code> in a browser. The fake answer is listed as suspected, because nothing has run. The command ends with code 3: it is waiting for a person.</p>
+</section>
+
+<section class="band">
+<h2>A full audit</h2>
+<p class="intro">Run the same <code>audit</code> command again after each step. It goes as far as it can.</p>
+<ol class="path">
+<li><h3>Fill in the draft</h3><p>In <code>work/croft/cases/&lt;name&gt;/draft.json</code>, fill in what the tool could not know, usually the test and the API route. The draft lists the choices.</p><p class="who">A person</p></li>
+<li><h3>Approve one test</h3><p><code>auditor approve work/croft &lt;name&gt; --reviewer "Your name"</code></p><p class="who">A person</p></li>
+<li><h3>Replay</h3><p><code>auditor audit work/croft</code> runs the approved test in containers and updates the report.</p><p class="who">Docker on Linux</p></li>
+<li><h3>Accept the reason</h3><p>If the test fails without the field, read the log, copy the reason into <code>reviewed_failure</code> and approve again. Until then the answer is “inconclusive”.</p><p class="who">A person</p></li>
+<li><h3>Record your conclusion</h3><p><code>auditor review work/croft &lt;name&gt; --reviewer "Your name" --verdict confirmed_current_bug --basis "What you checked"</code></p><p class="who">A person</p></li>
+</ol>
+<p><a href="croft-before.html">See the finished report for croft</a></p>
+</section>
+
+<section class="band">
+<h2>Configuration</h2>
+<table>
+<tr><th scope="col">Option of <code>audit</code></th><th scope="col">What it does</th></tr>
+<tr><th scope="row"><code>--repository</code>, <code>--commit</code></th><td>The project and the version to read. Needed the first time</td></tr>
+<tr><th scope="row"><code>--archive</code></th><td>Use a <code>.tar.gz</code> of the commit instead of a download</td></tr>
+<tr><th scope="row"><code>--repeat</code></th><td>How often each step runs (3 by default)</td></tr>
+<tr><th scope="row"><code>--again</code></th><td>Replay finished cases again</td></tr>
+<tr><th scope="row"><code>--explain-with-ai</code></th><td>Let a local AI model add what the app does with the field. It never sees or changes the answer</td></tr>
+<tr><th scope="row"><code>--rules</code></th><td>Use another folder of rules</td></tr>
+</table>
+<p><code>auditor --help</code> lists all commands, and each command has its own <code>--help</code>.</p>
+<h3>Exit codes of <code>audit</code></h3>
+<table>
+<tr><th scope="col">Code</th><th scope="col">Meaning</th></tr>
+<tr><th scope="row">0</th><td>The audit is finished</td></tr>
+<tr><th scope="row">1</th><td>Something went wrong</td></tr>
+<tr><th scope="row">2</th><td>The command was typed wrong, such as a bad address or date</td></tr>
+<tr><th scope="row">3</th><td>It is waiting for a person</td></tr>
+<tr><th scope="row">4</th><td>Finished, but some files could not be read, so the answer does not cover the whole project</td></tr>
+</table>
+</section>
+
+<section class="band">
+<h2>Before you rely on it</h2>
+<ul class="plain">
+<li>It checks fields that GitHub’s REST API removed from answers, in Python code with tests that pytest can run. Nothing else yet.</li>
+<li>The app must read the field under its exact name.</li>
+<li>Many suspected cases are harmless. A suspicion is not a result.</li>
+<li>Replays are for code you have read, not for unknown code. Nobody from outside has reviewed the tool’s security.</li>
+<li>An audit folder from somebody else may already hold an approval. Read it before you run it.</li>
+<li>A specially made archive of a project can keep the tool busy for some minutes.</li>
+<li>Developer time was not measured.</li>
+</ul>
+<h3>When another tool is the better choice</h3>
+<ul class="plain">
+<li><strong>Both sides of the API are yours:</strong> use contract tests, such as Pact.</li>
+<li><strong>You can call the real API while testing:</strong> compare your fakes with real answers, as MockServer does.</li>
+<li><strong>You own the API</strong> and want to know what you break: compare API files, with oasdiff for example.</li>
+</ul>
+<p>API comparison, contract tests and mock checks all exist. We found no tool that takes a passing test and shows if it would notice one published API change.</p>
+<h3>Technical documentation</h3>
+<ul class="plain">
+<li><a href="how-it-works.html">Architecture and replay rules</a></li>
+<li><a href="how-it-works.html#security">Security boundaries</a></li>
+<li><a href="how-it-works.html#ai">Where AI helps, and where it may not</a></li>
+<li><a href="results.html">Measurements, method and reproducibility</a></li>
+</ul>
+</section>

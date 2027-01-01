@@ -1,0 +1,132 @@
+name: replay
+
+# Runs reviewed third-party code, so it stays separate from the ordinary checks.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - cases/**
+      - rules/**
+      - src/auditor/**
+      - evaluation/audits/**
+      - evaluation/results/audit/**
+      - evaluation/results/replay/**
+      - evaluation/same_results.py
+      - tests/test_container.py
+      - tests/test_audit_container.py
+      - tests/fixtures/audit/**
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/replay.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: replay-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  isolation:
+    # Forks must first be reviewed. Only run the approved cases on a trusted branch.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run pytest -q tests/test_container.py tests/test_audit_container.py
+        env:
+          AUDITOR_CONTAINER_TESTS: "1"
+
+  replay:
+    needs: isolation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+          - plotroom-483
+          - croft-release-label
+          - bolens-codeql-publish
+          - arsi-native-merge
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run auditor replay "cases/${{ matrix.case }}/linux.json" --out results --repeat 3
+      - run: uv run auditor check results
+      - name: The results are the saved ones
+        run: uv run python evaluation/same_results.py "evaluation/results/replay/${{ matrix.case }}" results
+
+  audit:
+    needs: isolation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - croft-broken
+          - croft-fixed
+          - plotroom-broken
+          - plotroom-fixed
+          - java-dependency-analyzer
+          - ogayn
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      # Exit code 3 means that some candidates still wait for a person. That is not a failure.
+      - if: matrix.project != 'croft-fixed'
+        run: uv run auditor audit "evaluation/audits/${{ matrix.project }}" --again || [ $? -eq 3 ]
+      - name: The results are the saved ones
+        if: matrix.project != 'croft-fixed'
+        run: >
+          uv run python evaluation/same_results.py
+          "evaluation/results/audit/${{ matrix.project }}"
+          "evaluation/audits/${{ matrix.project }}/results"
+      # The only project with no saved result. Here even exit code 3 is a failure.
+      - name: The fixed croft has nothing to replay
+        if: matrix.project == 'croft-fixed'
+        run: |
+          uv run auditor audit evaluation/audits/croft-fixed > said.txt
+          cat said.txt
+          grep -q '^No outdated fake answer found, so nothing ran\.' said.txt
+          uv run python evaluation/same_results.py --nothing-to-replay \
+            evaluation/results/audit/croft-fixed evaluation/audits/croft-fixed/results
+
+  # The README's install, on a machine that has only uv and Docker, in an empty folder.
+  install:
+    needs: isolation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uv tool install "git+file://$PWD@$(git rev-parse HEAD)"
+      - name: The README's first audit command stops and waits for a person
+        run: |
+          auditor audit work/croft --repository https://github.com/vitali87/croft \
+            --commit b0a633b261b9b9160eba612bd1351ab847433c5b || [ $? -eq 3 ]
+          grep -q '"test_id": null' work/croft/cases/*/draft.json
+        working-directory: ${{ runner.temp }}
+      - name: The installed tool replays a test that the owner approved
+        run: |
+          cp -r "$GITHUB_WORKSPACE/evaluation/audits/croft-broken" croft-broken
+          set -o pipefail
+          auditor audit croft-broken | tee said.txt
+          grep -q ': failure shown$' said.txt
+        working-directory: ${{ runner.temp }}

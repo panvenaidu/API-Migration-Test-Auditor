@@ -1,0 +1,30 @@
+{
+  "kind": "candidate",
+  "schema_version": 1,
+  "id": "plotroom-483-webhook-read",
+  "rule_id": "github-2026-03-10-pull-merge-commit-sha",
+  "repository": "https://github.com/mgd43b/plotroom",
+  "commit": "e2477dfc5a7039932123298c4bba223513aee326",
+  "test_id": "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "test",
+      "path": "tests/test_merge_audit_and_commit_reads.py",
+      "line": 443
+    },
+    {
+      "role": "mock",
+      "path": "tests/test_outside_merge.py",
+      "line": 450
+    }
+  ],
+  "reasons": [
+    "The client requests 2026-03-10, but the mock still returns merge_commit_sha."
+  ],
+  "coverage_gaps": [
+    "Selected by hand. The production line that reads the field is not recorded yet."
+  ]
+}

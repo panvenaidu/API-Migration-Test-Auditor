@@ -1,0 +1,501 @@
+{
+  "seed": 20260106,
+  "unanswerable": [
+    {
+      "id": "u01",
+      "group": "github-exact",
+      "text": "`node_id` is missing from `GET /users/{username}`",
+      "set": "tune"
+    },
+    {
+      "id": "u02",
+      "group": "github-exact",
+      "text": "`mergeable_state` is missing from `GET /repos/{owner}/{repo}/pulls/{pull_number}`",
+      "set": "tune"
+    },
+    {
+      "id": "u03",
+      "group": "github-exact",
+      "text": "`stargazers_count` is missing from `GET /repos/{owner}/{repo}`",
+      "set": "tune"
+    },
+    {
+      "id": "u04",
+      "group": "github-exact",
+      "text": "`POST /repos/{owner}/{repo}/issues` returns `410` instead of `201`",
+      "set": "held-out"
+    },
+    {
+      "id": "u05",
+      "group": "github-exact",
+      "text": "`browser_download_url` is missing from `GET /repos/{owner}/{repo}/releases/latest`",
+      "set": "tune"
+    },
+    {
+      "id": "u06",
+      "group": "github-exact",
+      "text": "`DELETE /repos/{owner}/{repo}/git/refs/{ref}` returns `422` instead of `204`",
+      "set": "held-out"
+    },
+    {
+      "id": "u07",
+      "group": "github-exact",
+      "text": "`conclusion` is missing from `GET /repos/{owner}/{repo}/actions/runs/{run_id}`",
+      "set": "held-out"
+    },
+    {
+      "id": "u08",
+      "group": "github-exact",
+      "text": "`total_count` is missing from `GET /search/issues`",
+      "set": "held-out"
+    },
+    {
+      "id": "u09",
+      "group": "github-exact",
+      "text": "`encoding` is missing from `GET /repos/{owner}/{repo}/git/blobs/{file_sha}`",
+      "set": "tune"
+    },
+    {
+      "id": "u10",
+      "group": "github-exact",
+      "text": "`GET /repos/{owner}/{repo}/branches/{branch}/protection` answers `404` but our test expects `200`",
+      "set": "held-out"
+    },
+    {
+      "id": "u11",
+      "group": "github-exact",
+      "text": "`KeyError: 'avatar_url'` when reading `GET /orgs/{org}/members`",
+      "set": "held-out"
+    },
+    {
+      "id": "u12",
+      "group": "github-exact",
+      "text": "`KeyError: 'remaining'` when reading `resources.search` from `GET /rate_limit`",
+      "set": "tune"
+    },
+    {
+      "id": "u13",
+      "group": "github-exact",
+      "text": "`labels` is missing from `GET /repos/{owner}/{repo}/issues/{issue_number}`",
+      "set": "tune"
+    },
+    {
+      "id": "u14",
+      "group": "github-exact",
+      "text": "`PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge` answers `405` but our test expects `200`",
+      "set": "held-out"
+    },
+    {
+      "id": "u15",
+      "group": "github-plain",
+      "text": "Our webhook receiver rejects every delivery because the signature header no longer matches",
+      "set": "held-out"
+    },
+    {
+      "id": "u16",
+      "group": "github-plain",
+      "text": "The nightly job cannot download build artifacts because the download link expires too quickly",
+      "set": "tune"
+    },
+    {
+      "id": "u17",
+      "group": "github-plain",
+      "text": "Our bot cannot comment on pull requests from forks because its token is read only",
+      "set": "tune"
+    },
+    {
+      "id": "u18",
+      "group": "github-plain",
+      "text": "Searching code through the API gives fewer results than the website shows",
+      "set": "tune"
+    },
+    {
+      "id": "u19",
+      "group": "github-plain",
+      "text": "Our GraphQL query for project boards fails with an unknown field error",
+      "set": "tune"
+    },
+    {
+      "id": "u20",
+      "group": "github-plain",
+      "text": "Listing commits stops after the first thirty and we never get the rest",
+      "set": "held-out"
+    },
+    {
+      "id": "u21",
+      "group": "github-plain",
+      "text": "Our release notes generator skips contributors who have no public profile",
+      "set": "held-out"
+    },
+    {
+      "id": "u22",
+      "group": "github-plain",
+      "text": "The stars chart on our homepage stopped growing because the date of each star is missing",
+      "set": "tune"
+    },
+    {
+      "id": "u23",
+      "group": "github-plain",
+      "text": "Creating a deployment is blocked because a required status check never reports",
+      "set": "held-out"
+    },
+    {
+      "id": "u24",
+      "group": "github-plain",
+      "text": "Our self hosted runner shows as offline although the machine is running",
+      "set": "held-out"
+    },
+    {
+      "id": "u25",
+      "group": "github-plain",
+      "text": "Our app's sign in token expires after eight hours and users are logged out",
+      "set": "tune"
+    },
+    {
+      "id": "u26",
+      "group": "github-plain",
+      "text": "Reading a very large file from a repository returns empty content",
+      "set": "held-out"
+    },
+    {
+      "id": "u27",
+      "group": "other-software",
+      "text": "`source` is missing from `GET /v1/charges/{charge}` in the Stripe API",
+      "set": "tune"
+    },
+    {
+      "id": "u28",
+      "group": "other-software",
+      "text": "Slack's `files.upload` method now returns `method_deprecated`",
+      "set": "tune"
+    },
+    {
+      "id": "u29",
+      "group": "other-software",
+      "text": "`media_url` is missing from `GET /2/tweets/{id}` in the X API",
+      "set": "held-out"
+    },
+    {
+      "id": "u30",
+      "group": "other-software",
+      "text": "Our Google Maps page shows a grey box after the key was changed",
+      "set": "held-out"
+    },
+    {
+      "id": "u31",
+      "group": "other-software",
+      "text": "`pip install` fails because no wheel matches our Python version",
+      "set": "tune"
+    },
+    {
+      "id": "u32",
+      "group": "other-software",
+      "text": "Our Postgres migration hangs while adding an index to a big table",
+      "set": "held-out"
+    },
+    {
+      "id": "u33",
+      "group": "other-software",
+      "text": "`TypeError: Cannot read properties of undefined` when the React page loads",
+      "set": "tune"
+    },
+    {
+      "id": "u34",
+      "group": "other-software",
+      "text": "The Docker image doubled in size after we changed the base image",
+      "set": "held-out"
+    },
+    {
+      "id": "u35",
+      "group": "other-software",
+      "text": "Kubernetes keeps restarting the pod because the health check times out",
+      "set": "tune"
+    },
+    {
+      "id": "u36",
+      "group": "other-software",
+      "text": "Twilio text messages to Canadian numbers are no longer delivered",
+      "set": "held-out"
+    },
+    {
+      "id": "u37",
+      "group": "other-software",
+      "text": "`customer_email` is missing from the Shopify `orders/create` webhook",
+      "set": "held-out"
+    },
+    {
+      "id": "u38",
+      "group": "other-software",
+      "text": "Our AWS Lambda function times out when it reads from S3",
+      "set": "tune"
+    },
+    {
+      "id": "u39",
+      "group": "other-software",
+      "text": "`merge_status` is missing from `GET /projects/{id}/merge_requests` in the GitLab API",
+      "set": "tune"
+    },
+    {
+      "id": "u40",
+      "group": "other-software",
+      "text": "Our unit tests pass alone but fail when they run in parallel",
+      "set": "held-out"
+    },
+    {
+      "id": "u41",
+      "group": "everyday",
+      "text": "How long should I boil eggs for a soft yolk",
+      "set": "held-out"
+    },
+    {
+      "id": "u42",
+      "group": "everyday",
+      "text": "What is the best time of year to visit Kerala",
+      "set": "held-out"
+    },
+    {
+      "id": "u43",
+      "group": "everyday",
+      "text": "My bicycle brakes squeal when it rains",
+      "set": "tune"
+    },
+    {
+      "id": "u44",
+      "group": "everyday",
+      "text": "Which planet has the most moons",
+      "set": "held-out"
+    },
+    {
+      "id": "u45",
+      "group": "everyday",
+      "text": "How do I remove a coffee stain from a white shirt",
+      "set": "held-out"
+    },
+    {
+      "id": "u46",
+      "group": "everyday",
+      "text": "My flight was cancelled and I want a refund",
+      "set": "tune"
+    },
+    {
+      "id": "u47",
+      "group": "everyday",
+      "text": "Give me a simple exercise plan for beginners",
+      "set": "tune"
+    },
+    {
+      "id": "u48",
+      "group": "everyday",
+      "text": "Who won the cricket world cup in 2011",
+      "set": "tune"
+    },
+    {
+      "id": "u49",
+      "group": "everyday",
+      "text": "How do I stop my cat from scratching the sofa",
+      "set": "held-out"
+    },
+    {
+      "id": "u50",
+      "group": "everyday",
+      "text": "What documents do I need to renew my passport",
+      "set": "tune"
+    },
+    {
+      "id": "u51",
+      "group": "everyday",
+      "text": "Why do leaves change colour in autumn",
+      "set": "held-out"
+    },
+    {
+      "id": "u52",
+      "group": "everyday",
+      "text": "My neighbour plays loud music late at night",
+      "set": "tune"
+    }
+  ],
+  "answerable": [
+    {
+      "id": "a01",
+      "note": 1,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`KeyError: 'rate'` when reading the answer of `GET /rate_limit`"
+    },
+    {
+      "id": "a02",
+      "note": 2,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Making a new team through the API fails because the default access level we send is not accepted"
+    },
+    {
+      "id": "a03",
+      "note": 3,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`GET /repos/{owner}/{repo}/contents/{path}` now gives `type` \"submodule\" where our code expects \"file\""
+    },
+    {
+      "id": "a04",
+      "note": 4,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our security results importer rejects the download because the file type header is spelled the other way round now"
+    },
+    {
+      "id": "a05",
+      "note": 5,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`use_squash_pr_title_as_default` is gone when we read a repository's settings"
+    },
+    {
+      "id": "a06",
+      "note": 6,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our login code read a web address from the API's home listing and it is not there any more"
+    },
+    {
+      "id": "a07",
+      "note": 7,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`master_branch` is no longer in the repository response with the `beta` media type"
+    },
+    {
+      "id": "a08",
+      "note": 8,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our snippet backup tool cannot see past revisions or copies when it lists snippets"
+    },
+    {
+      "id": "a09",
+      "note": 9,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`DELETE /app/installations/{installation_id}` answers `202` but our test expects `204`"
+    },
+    {
+      "id": "a10",
+      "note": 10,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our settings sync can no longer switch on the custom help link shown when someone pushes a secret"
+    },
+    {
+      "id": "a11",
+      "note": 11,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`GET /repos/{owner}/{repo}/code-scanning/default-setup` no longer lists `javascript` and `typescript` in `languages`"
+    },
+    {
+      "id": "a12",
+      "note": 12,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "A script that checks whether a project offers file downloads fails because that setting has disappeared"
+    },
+    {
+      "id": "a13",
+      "note": 13,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`POST /user/repos` answers `451` but our test expects `422`"
+    },
+    {
+      "id": "a14",
+      "note": 14,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Closing down an organization in a sanctioned country now fails with a different error code"
+    },
+    {
+      "id": "a15",
+      "note": 15,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`DELETE /orgs/{org}/members/{username}` answers `451` but our test expects `403`"
+    },
+    {
+      "id": "a16",
+      "note": 16,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Changing someone's role in an organization under sanctions gives an error code we do not handle"
+    },
+    {
+      "id": "a17",
+      "note": 17,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`PATCH /user/repository_invitations/{invitation_id}` answers `451` but our test expects `403`"
+    },
+    {
+      "id": "a18",
+      "note": 18,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our feed reader setup fails because the API's home listing dropped the link to the publish subscribe service"
+    },
+    {
+      "id": "a19",
+      "note": 19,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`KeyError: 'cvss'` when reading `GET /advisories/{ghsa_id}`"
+    },
+    {
+      "id": "a20",
+      "note": 20,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our export tool shows blank repository information while an organization is being moved"
+    },
+    {
+      "id": "a21",
+      "note": 21,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`/hub` answers `404` but our test expects it to work"
+    },
+    {
+      "id": "a22",
+      "note": 22,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our changelog bot cannot tell which commit a pull request ended up as"
+    },
+    {
+      "id": "a23",
+      "note": 23,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches` answers `200` with a body but our test expects an empty `204`"
+    },
+    {
+      "id": "a24",
+      "note": 24,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our triage board shows every ticket as unowned even though people are assigned to them"
+    },
+    {
+      "id": "a25",
+      "note": 25,
+      "kind": "exact",
+      "set": "held-out",
+      "text": "`selected_repository_ids` is rejected as strings by `PUT /orgs/{org}/dependabot/secrets/{secret_name}`"
+    },
+    {
+      "id": "a26",
+      "note": 26,
+      "kind": "plain",
+      "set": "held-out",
+      "text": "Our build provenance check finds no signed package in the list of attestations"
+    }
+  ]
+}

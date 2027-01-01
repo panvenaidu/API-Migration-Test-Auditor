@@ -1,0 +1,153 @@
+<!-- title: How it works · API Migration Test Auditor -->
+<!-- description: How the tool finds outdated fake answers, replays a test three ways, writes its evidence, and where its security boundaries are. -->
+<section class="title">
+<h1>How it works</h1>
+<p class="lead">The tool asks one question: what changes when the old field is gone? So everything else has to stay the same.</p>
+</section>
+
+<section class="band">
+<h2>The whole path</h2>
+<ol class="flow">
+<li><b>API files</b><span>Old and new version</span></li>
+<li class="person"><b>Rule</b><span>A person approves it</span></li>
+<li><b>Discovery</b><span>Reads the project</span></li>
+<li><b>Detection</b><span>Lists suspected tests</span></li>
+<li class="person"><b>Approval</b><span>A person allows one test</span></li>
+<li><b>Replay</b><span>Original, control, change</span></li>
+<li><b>Evidence</b><span>Notes, code lines, runs</span></li>
+<li><b>Report</b><span>One HTML page</span></li>
+</ol>
+<p><small>Yellow steps need a person. The other steps are code.</small></p>
+</section>
+
+<section class="band">
+<h2>The replay</h2>
+<p class="intro">The same test and the same app run in three ways, three times each. That makes nine runs.</p>
+<div class="pair grounds triple">
+<div class="fake">
+<h3>Original</h3>
+<div class="sheet">
+<p class="row">{</p>
+<p class="row in">"number": 12,</p>
+<p class="row in">"merge_commit_sha": "bbbb…"</p>
+<p class="row">}</p>
+</div>
+<p><strong>Must pass.</strong> The fake answer is untouched. Otherwise we would not know that the test works at all.</p>
+</div>
+<div class="fake">
+<h3>Control</h3>
+<div class="sheet">
+<p class="row">{</p>
+<p class="row in">"number": 12,</p>
+<p class="row in">"merge_commit_sha": "bbbb…"</p>
+<p class="row">}</p>
+</div>
+<p><strong>Must pass.</strong> The fake answer goes through our tool, and nothing is removed. Otherwise a later failure could come from our own tool.</p>
+</div>
+<div class="real">
+<h3>Field removed</h3>
+<div class="sheet">
+<p class="row">{</p>
+<p class="row in">"number": 12,</p>
+<p class="row in gap">merge_commit_sha is gone</p>
+<p class="row">}</p>
+</div>
+<p><strong>This is the answer.</strong> It differs from the control run in one field and nothing else. In the croft case it failed.</p>
+</div>
+</div>
+<p>The tool also counts how often it found the field. If it never did, nothing was removed, and a passing test proves nothing.</p>
+</section>
+
+<section class="band">
+<h2>From a project to an answer</h2>
+<ol class="path">
+<li><h3>Make a rule</h3><p>The tool compares GitHub’s API files for two versions and lists every answer field that is gone. It drafts a rule for one field, with a link to GitHub’s own note.</p><p class="who">Code</p></li>
+<li class="person"><h3>Approve the rule</h3><p>Nothing uses a drafted rule until a person has read it.</p><p class="who">A person</p></li>
+<li><h3>Discover</h3><p>It takes a public GitHub project at one commit and reads its Python and JSON files. Nothing runs. It looks for the API version, the field, the API route and a fake answer that still has the field.</p><p class="who">Code</p></li>
+<li><h3>Detect</h3><p>Each outdated fake answer becomes a suspected case, with a draft. The tool fills in what it can read and leaves the rest blank. A suspicion is not a result.</p><p class="who">Code</p></li>
+<li class="person"><h3>Approve the test</h3><p>A person completes the draft and approves exactly this test, project and set of packages. A later change makes the approval void.</p><p class="who">A person</p></li>
+<li><h3>Replay it</h3><p>The nine runs happen in isolated containers, on x86-64 Linux with Docker.</p><p class="who">Code</p></li>
+<li class="person"><h3>Accept the reason</h3><p>If the test fails without the field, a person reads the log. Until they accept the reason, the answer stays “inconclusive”.</p><p class="who">A person</p></li>
+<li><h3>Collect evidence and report</h3><p>The report answers four questions: what changed, what the app does with the field, what the replay showed, and what to check next. Each sentence names its evidence.</p><p class="who">Code, AI optional</p></li>
+<li class="person"><h3>Say if it is a bug</h3><p>A person checks the app’s code and records a conclusion beside the tool’s answer. The answer itself does not change.</p><p class="who">A person</p></li>
+</ol>
+<h3>On the command line</h3>
+<div class="grounds desk"><div class="fake">
+<div class="sheet">
+<p class="row dim">find, and later replay and report</p>
+<p class="row">auditor audit work/croft</p>
+<p class="row dim">let one test run</p>
+<p class="row">auditor approve work/croft &lt;name&gt;</p>
+<p class="row dim">say what the result means</p>
+<p class="row">auditor review work/croft &lt;name&gt;</p>
+</div>
+</div></div>
+<p><code>audit</code> goes as far as it can, then says what it needs from you. Run it again after each step. These lines leave out the options. <a href="get-started.html">The full commands</a></p>
+</section>
+
+<section class="band">
+<h2>How the answer is worked out</h2>
+<p class="intro">Fixed rules compare the nine runs. The first line that fits wins, and any doubt ends as “inconclusive”.</p>
+<table>
+<tr><th scope="col">What the runs show</th><th scope="col">Answer</th></tr>
+<tr><td>The runs of one step disagree</td><td><strong class="unsure">Inconclusive</strong></td></tr>
+<tr><td>The tool cannot replay one of the steps</td><td><strong class="unsure">Not supported</strong></td></tr>
+<tr><td>A step is missing, was stopped or ran less often</td><td><strong class="unsure">Inconclusive</strong></td></tr>
+<tr><td>The field was never found, or not equally often in the last two steps</td><td><strong class="unsure">Inconclusive</strong></td></tr>
+<tr><td>The original or the control run did not pass</td><td><strong class="unsure">Inconclusive</strong></td></tr>
+<tr><td>Without the field, the app asked for something new and the fake refused it</td><td><strong class="unsure">Inconclusive</strong></td></tr>
+<tr><td>The app got an answer that the tool could not fully check</td><td><strong class="unsure">Inconclusive</strong></td></tr>
+<tr><td>The test passed without the field</td><td><strong class="good">No problem seen</strong></td></tr>
+<tr><td>The test failed for the reason that a person accepted</td><td><strong class="bad">Failure shown</strong></td></tr>
+<tr><td>The test failed for another reason</td><td><strong class="unsure">Inconclusive</strong></td></tr>
+</table>
+</section>
+
+<section class="band" id="security">
+<h2>Security boundaries</h2>
+<p class="intro">A replay runs code that someone else wrote. It runs in a container with these limits. A probe checks them before every step, and nothing runs if the check fails.</p>
+<table>
+<tr><th scope="row">Network</th><td>None</td></tr>
+<tr><th scope="row">Passwords and keys</th><td>None</td></tr>
+<tr><th scope="row">Extra rights</th><td>None</td></tr>
+<tr><th scope="row">Folders it can write to</th><td>Small temporary spaces only. They vanish with the container</td></tr>
+<tr><th scope="row">Computer</th><td>One processor, 1 GB of memory, 128 processes</td></tr>
+</table>
+<p>That suits code that a person has read. <strong>It is not enough for unknown code,</strong> and nobody from outside has audited the tool’s security.</p>
+<ul class="plain">
+<li>Finding outdated fake answers never runs the project’s code.</li>
+<li>Nothing runs before a person approves the exact test, project and set of packages.</li>
+<li>Read a test and its project before you approve it.</li>
+<li>An audit folder from somebody else may already hold an approval. Read it before you run it.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>Architecture: four small records</h2>
+<p class="intro">Each part hands its result on as a JSON file. So every step can be checked, repeated or replaced alone.</p>
+<table>
+<tr><th scope="col">Record</th><th scope="col">The question it answers</th><th scope="col">In the croft case</th></tr>
+<tr><th scope="row">Rule</th><td>What did the API remove?</td><td><code>merge_commit_sha</code>, from pull requests, in version 2026-03-10</td></tr>
+<tr><th scope="row">Candidate</th><td>Which test may be affected, and why?</td><td>A test whose fake pull request still has the field</td></tr>
+<tr><th scope="row">Run</th><td>What happened in one execution?</td><td>Field removed, first try: failed, field found once</td></tr>
+<tr><th scope="row">Finding</th><td>What do the runs show together?</td><td>Failure shown</td></tr>
+</table>
+<p>A finding has no way to say “bug”. Only a person’s review does.</p>
+</section>
+
+<section class="band" id="ai">
+<h2>Where AI helps, and where it may not</h2>
+<div class="pair">
+<div>
+<h3>What it does</h3>
+<p>A free model on your own computer can add one or two sentences on what the app does with the field. It gets the field’s name and one function of the app, and nothing else. It is not told what the replay showed.</p>
+<p>An automatic check refuses made-up names, guesses and claims that go too far. If one sentence fails, all AI sentences are dropped. The check cannot see a false sentence that uses only real names, so each AI sentence is marked.</p>
+</div>
+<div>
+<h3>What it never does</h3>
+<p>It does not decide or change an answer. The answer follows from nine runs by fixed rules, and it is saved before any model is asked. The same runs always give the same answer.</p>
+<p>Searching the change notes by meaning was measured too, and it beat a word search. An audit does not use it: the rule already names its note, so a search could only add mistakes.</p>
+</div>
+</div>
+<p><a href="results.html#search">The numbers for search and AI</a></p>
+</section>

@@ -1,0 +1,7 @@
+(version 1)
+(deny default)
+(allow process-exec (subpath (param "PYDIR")))
+(allow sysctl-read mach-lookup)
+(allow file-read* (subpath (param "ROOT")) (subpath "/usr/lib") (subpath "/System") (subpath "/usr/share") (subpath "/private/var/db/timezone") (literal "/dev/urandom") (literal "/dev/random") (literal "/dev/null") (literal "/"))
+(allow file-read-metadata (subpath "/private/tmp") (literal "/private") (literal "/dev"))
+(allow file-write* (subpath (param "SCRATCH")) (literal "/dev/null"))

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "plotroom-483-webhook-read-linux-finding",
+  "kind": "finding",
+  "candidate_id": "plotroom-483-webhook-read",
+  "run_ids": [
+    "plotroom-483-webhook-read-linux-original-1",
+    "plotroom-483-webhook-read-linux-original-2",
+    "plotroom-483-webhook-read-linux-original-3",
+    "plotroom-483-webhook-read-linux-control-1",
+    "plotroom-483-webhook-read-linux-control-2",
+    "plotroom-483-webhook-read-linux-control-3",
+    "plotroom-483-webhook-read-linux-change-1",
+    "plotroom-483-webhook-read-linux-change-2",
+    "plotroom-483-webhook-read-linux-change-3"
+  ],
+  "observation": "replay_failed",
+  "evidence": [],
+  "limits": [
+    "Computed from the runs alone. It is not a claim that the project has a bug.",
+    "Each arm ran 3 times."
+  ],
+  "review": null
+}

@@ -1,0 +1,48 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-6",
+  "adapter": "httpx",
+  "test_id": null,
+  "route": null,
+  "api_version": "2026-03-10",
+  "fake_file": "tests/test_github_fixture_atomic_update.py",
+  "fake_line": 246,
+  "reviewed_failure": null,
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "src",
+  "lockfile_from": "base",
+  "requirements": null,
+  "skip_packages": [
+    "pywin32"
+  ],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "test_choices": [
+    "tests/test_github_fixture_atomic_update.py::test_success_cleanup_read_only",
+    "tests/test_github_fixture_atomic_update.py::test_lost_response_restarts_in_recovery_only",
+    "tests/test_github_fixture_atomic_update.py::test_atomic_rejection",
+    "tests/test_github_fixture_atomic_update.py::test_preflight_rejects_before_any_write",
+    "tests/test_github_fixture_atomic_update.py::test_bad_receipt_and_wrong_runtime_pins",
+    "tests/test_github_fixture_atomic_update.py::test_policy_faults_prevent_all_writes",
+    "tests/test_github_fixture_atomic_update.py::test_policy_compares_fractional_timestamp_instants",
+    "tests/test_github_fixture_atomic_update.py::test_policy_reports_visible_role_and_missing_bypass_separately",
+    "tests/test_github_fixture_atomic_update.py::test_entry_points_and_unchanged_remote_after_recovery",
+    "tests/test_github_fixture_atomic_update.py::test_restarted_wire_cannot_post_with_prepared_marker_only",
+    "tests/test_github_fixture_atomic_update.py::test_cleanup_only_retries_original_pr_head",
+    "tests/test_github_fixture_atomic_update.py::test_pending_merge_witness_waits_only_on_exact_pr_pins",
+    "tests/test_github_fixture_atomic_update.py::test_submit_surfaces_original_preflight_refusal",
+    "tests/test_github_fixture_atomic_update.py::test_read_only_preflight_refuses_wrong_protection_context",
+    "tests/test_github_fixture_atomic_update.py::test_missing_or_drifted_scratch_protection_blocks_ref_mutation",
+    "tests/test_github_fixture_atomic_update.py::test_protection_read_allowlist_is_exact"
+  ],
+  "route_choices": [
+    "/repos/{owner}/{repo}/pulls",
+    "/repos/{owner}/{repo}/pulls/{pull_number}"
+  ],
+  "notes": [
+    "The test file uses an HTTPX mock transport. The version and route are checked while the test runs.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "Left out, because they have no Linux wheel: pywin32."
+  ]
+}

@@ -1,0 +1,165 @@
+<!-- title: API Migration Test Auditor -->
+<!-- description: Can you still trust your passing tests after an API update? This tool finds tests that pass only because their fake API answer is out of date, and shows the failure they hide. -->
+<section class="hero">
+<div class="say">
+<h1>Can you still trust your passing tests after an API update?</h1>
+<p class="lead">Tests often use a fake API answer, called a mock. When the real API drops a field, the fake one keeps it. The test still passes, even if the app would fail with the real answer. This tool finds such tests and shows what they hide.</p>
+<p class="go"><a class="button" href="#demo">Watch the 90-second demo</a> <a href="how-it-works.html">How it works</a> {{code_button}}</p>
+</div>
+<div class="replay">
+<fieldset class="runs">
+<legend>One real test, from a project called croft. Pick a saved run.</legend>
+<input type="radio" name="run" id="run-original" checked><label for="run-original">Original</label>
+<input type="radio" name="run" id="run-control"><label for="run-control">Control</label>
+<input type="radio" name="run" id="run-change"><label for="run-change">Remove the field</label>
+</fieldset>
+<div class="sheet">
+<p class="row dim">fake GitHub answer, pull request 12</p>
+<p class="row">{</p>
+<p class="row in">"number": 12,</p>
+<p class="row in cut"><span class="there">"merge_commit_sha": merge_sha</span><span class="gone">merge_commit_sha is gone</span></p>
+<p class="row">}</p>
+<p class="row dim">what the test checks</p>
+<p class="row">expected <b>release_now=true</b></p>
+<p class="row">received <b class="there">release_now=true</b><b class="gone">release_now=false</b></p>
+<div class="stamp">
+<p class="on-original">{{original}}</p>
+<p class="on-control">{{control}}</p>
+<p class="on-change">{{change}}</p>
+</div>
+</div>
+<div class="caption">
+<p class="on-original">The test as it was written. GitHub removed <code>merge_commit_sha</code> from pull requests in version 2026-03-10, but the fake answer still has it.</p>
+<p class="on-control">The fake answer goes through our tool and nothing is removed. The test still passes, so the tool itself breaks nothing.</p>
+<p class="on-change">Only that one field is gone. Now a maintainer’s “release now” label is ignored in this test. <a href="examples.html#croft">See this example in full</a></p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<h2>The fake answer does not know that the API changed</h2>
+<p class="intro">Someone wrote it once, and nothing in the test run says that it is out of date.</p>
+<div class="pair grounds">
+<div class="real">
+<h3>What GitHub sends now</h3>
+<div class="sheet">
+<p class="row">{</p>
+<p class="row in">"merged": true,</p>
+<p class="row in gap">merge_commit_sha is gone</p>
+<p class="row">}</p>
+</div>
+<p>The app reads a value that is no longer there. It may fail for its users.</p>
+</div>
+<div class="fake">
+<h3>What the test still sends</h3>
+<div class="sheet">
+<p class="row">{</p>
+<p class="row in">"merged": true,</p>
+<p class="row in old">"merge_commit_sha": "bbbb…"</p>
+<p class="row">}</p>
+</div>
+<p>The app gets the old value and works. The test keeps saying <strong>passed</strong>.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<h2>From a project to a report, with a person at each decision</h2>
+<ol class="path">
+<li><h3>Find</h3><p>It reads a project for fake answers that still hold a field that GitHub removed. Nothing runs.</p><p class="who">Code</p></li>
+<li class="person"><h3>Approve</h3><p>A person reads the test and approves it. Any later change to the draft, the project or the packages makes the approval void.</p><p class="who">A person</p></li>
+<li><h3>Replay</h3><p>The approved test runs in a container without network or passwords: as written, through the tool, and without the field. Three times each.</p><p class="who">Code</p></li>
+<li><h3>Report</h3><p>Fixed rules work out the answer. Every explaining sentence names its evidence. A local AI model may add what the app does with the field. It cannot change the answer.</p><p class="who">Code, AI optional</p></li>
+<li class="person"><h3>Judge</h3><p>“Failure shown” is not a bug yet. Only a person who has read the app’s code can call it one.</p><p class="who">A person</p></li>
+</ol>
+<p><a href="how-it-works.html">How each step works</a></p>
+</section>
+
+<section class="band">
+<h2>What the tool does</h2>
+<ul class="cards">
+<li><h3>Finds API changes</h3><p>It compares two versions of GitHub’s API files and lists the answer fields that are gone.</p></li>
+<li><h3>Finds outdated fake answers</h3><p>It reads Python code, without running it, for fake answers (mocks) that still hold a removed field.</p></li>
+<li><h3>Replays the test</h3><p>An approved test runs as written, through the tool, and without the field, in an isolated container.</p></li>
+<li><h3>Reports with evidence</h3><p>Each explaining sentence names its evidence: a change note, a line of code or a saved run.</p></li>
+<li><h3>Explains with local AI, if you like</h3><p>A model on your own computer can say what the app does with the field. It cannot change a result.</p></li>
+<li><h3>Keeps a person in charge</h3><p>No code of a project runs without an approval, and only a person can call a finding a bug.</p></li>
+</ul>
+</section>
+
+<section class="band night">
+<h2>What is shown, and what is not</h2>
+<p class="intro">Raw counts, good and bad. The samples are small, and the projects in the replays were picked by hand.</p>
+<div class="books">
+<div>
+<h3 class="good">Shown</h3>
+<ul>
+<li><b>4 of 4</b><span>selected known bugs: the replay reproduced the hidden failure. Their maintainers had already fixed them.</span></li>
+<li><b>{{right}} of {{total}}</b><span>replay outcomes matched what was written down beforehand. The other one was “inconclusive”.</span></li>
+<li><b>2 of 2</b><span>projects not used to build the tool: the one approved test in each still passed without the field, as predicted.</span></li>
+<li><b>10 of 10</b><span>optional AI sentences were supported by the code, in one run on 5 cases. Not a blind check.</span></li>
+</ul>
+</div>
+<div>
+<h3 class="bad">Weak or missing</h3>
+<ul>
+<li><b>0 of 3</b><span>tries on a fixed version of a real project ended with “no problem seen”.</span></li>
+<li><b>Many alerts are harmless</b><span>Detection is a first filter, not a verdict. In the first of three small tests, plain text search found more confirmed cases than the detector. <a href="results.html#detection">What each test measured</a>.</span></li>
+<li><b>No number</b><span>for time saved. It was never measured, so there is no claim.</span></li>
+<li><b>No user yet</b><span>from outside the project has tried the tool.</span></li>
+</ul>
+</div>
+</div>
+<p><a href="results.html">All results, with the counts behind them</a></p>
+</section>
+
+<section class="band">
+<h2>Four known bugs, each behind a passing test</h2>
+<p class="intro">All four are about the same missing field, <code>merge_commit_sha</code>. Their maintainers had fixed them, so the expected answer was known. Each line says what went wrong in the replayed test.</p>
+<ul class="bugs">
+{{bugs}}
+</ul>
+<p><a href="examples.html">Two of them, step by step</a></p>
+</section>
+
+<section class="band" id="demo">
+<h2>The croft bug in 90 seconds</h2>
+<video controls playsinline preload="none" width="1920" height="1080" poster="poster.jpg">
+<source src="demo.mp4" type="video/mp4">
+<track kind="captions" src="demo.vtt" srclang="en" label="English">
+<p>Your browser cannot play this video. <a href="https://api-migration-test-auditor-demo.vercel.app/">Watch it on the demo page</a>.</p>
+</video>
+<p>The video calls croft a Python project. It is mostly written in Rust. The test shown belongs to its Python release script.</p>
+<p>The video has captions. It is also on <a href="https://api-migration-test-auditor-demo.vercel.app/">its own page</a>.</p>
+</section>
+
+<section class="band">
+<h2>What it supports</h2>
+<p class="intro">It does one kind of check from start to end.</p>
+<table>
+<tr><th scope="col">Part</th><th scope="col">Supported</th><th scope="col">Not supported</th></tr>
+<tr><th scope="row">API</th><td>GitHub’s REST API, from 2022-11-28 to 2026-03-10</td><td>Other APIs</td></tr>
+<tr><th scope="row">Kind of change</th><td>Fields removed from answers, with four rules</td><td>Status codes and other changes</td></tr>
+<tr><th scope="row">Language</th><td>Python code, with tests that pytest can run</td><td>Other languages</td></tr>
+<tr><th scope="row">Fake answers</th><td>Found in Python and JSON files. Replayed for HTTPX fakes, and dictionaries inside a test</td><td>Replays of JSON files and other libraries</td></tr>
+<tr><th scope="row">Where it runs</th><td>Finding on macOS and Linux. Replays need x86-64 Linux with Docker</td><td>A hosted service</td></tr>
+</table>
+<h3>The four rules</h3>
+<table>
+<tr><th scope="col">Removed field</th><th scope="col">API places the rule covers</th><th scope="col">Replayed on real projects</th></tr>
+<tr><th scope="row"><code>merge_commit_sha</code></th><td>2 of the 20 that GitHub’s note lists</td><td>Yes</td></tr>
+<tr><th scope="row"><code>cvss</code></th><td>13 of 13</td><td>Yes</td></tr>
+<tr><th scope="row"><code>assignee</code></th><td>48</td><td>Not yet</td></tr>
+<tr><th scope="row"><code>rate</code> in the rate limit</th><td>1 of 1</td><td>Not yet</td></tr>
+</table>
+<p><strong>Limits:</strong> one API, one kind of change, one language, and small samples. All reproduced bugs are about one field. Many alerts are harmless. “No problem seen” is about one test, not the whole app. Replays are for code you have read, not for unknown code.</p>
+<p><a href="get-started.html">Get started</a></p>
+</section>
+
+<section class="band">
+<h2>About the project</h2>
+<p>API Migration Test Auditor is a personal software engineering project. It looks at one problem that an ordinary test run does not show: a test can keep passing after the real API has changed, because the test never talks to the real API.</p>
+<p>It combines static analysis of Python code, controlled test replay in containers, and a small, measured use of AI for explanations.</p>
+<h3 id="ai">Development and evaluation transparency</h3>
+<p>This project was developed with AI coding assistants, which contributed most of the implementation and helped prepare evaluation questions and labels. I defined the project objectives, established the evaluation rules, approved test execution and made the final decisions. Two detection evaluations were not fully blind because an AI reviewer had access to label material before scoring. Audit verdicts are determined by deterministic rules.</p>
+</section>

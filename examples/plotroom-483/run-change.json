@@ -1,0 +1,16 @@
+{
+  "kind": "run",
+  "schema_version": 1,
+  "id": "plotroom-483-change-1",
+  "candidate_id": "plotroom-483-webhook-read",
+  "arm": "change",
+  "attempt": 1,
+  "input_digests": {
+    "base.tar.gz": "bb14702917c798b852b9e7f26bd36344d334a04c2cbeb61223dd94930011bc8f",
+    "replay.py": "140e7ead2bd7823f8e551be0d35fc13444102643be3d896a185c4a0b982e05aa"
+  },
+  "match_count": 3,
+  "outcome": "failed",
+  "duration_seconds": 0.43,
+  "detail": "line 468: assert [] == ['passed']"
+}

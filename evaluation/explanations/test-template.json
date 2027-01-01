@@ -1,0 +1,269 @@
+{
+  "method": "template",
+  "cases": {
+    "arsi": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "b9f5e34934bcc6eefbcf13c2b19ba87c0d8e01a7164c8749dcce01a4bfd5ff5d",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in .github/workflows/bridge/import_plan.py, line 29: `return (len(outer) == 3 and outer[0] == original.get('merge_commit_sha') == batch[0]`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “self.assertTrue(plan.native_merge)\nE   AssertionError: False is not true”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "bolens": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "8eda96bdf0a35eeccb4209eba9435592bc3557ad37100144353de728c3de6e8b",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in scripts/publish-native-codeql.py, line 177: `merge = pull.get('merge_commit_sha')`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “AssertionError: 'superseded' != 'published'”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "croft-broken": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "e821d6e1f40cecb54793a959a0ecac0963e2ced3ca83bcabfce80b45a726b935",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in scripts/release_now.py, line 201: `if api.object(f\"pulls/{number}\").get(\"merge_commit_sha\") not in shipped:`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “'release_now=false\\n' != 'release_now=true\\n'”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "java-dependency-analyzer": {
+      "verdict": "no_regression_observed",
+      "evidence_sha256": "4a6aba223d7060946830ca2ca14fa1ceaf042bc82a7002f4bccc16b01aa1e05c",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `cvss`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in java_dependency_analyzer/scanners/ghsa_scanner.py, line 206: `legacy_score = (advisory.get(\"cvss\") or {}).get(\"score\")`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and passed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So this one test does not need the field. It says nothing about other tests.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Take the field out of the fake answer, as in the new version.",
+          "cites": [
+            "fake"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `cvss_severities` property will supplant the existing `cvss` property and contain `cvss_v3` and `cvss_v4` properties if they exist on the advisory.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "ogayn": {
+      "verdict": "no_regression_observed",
+      "evidence_sha256": "d8b9ad4b01bf9e2785b7e81092dd3622fe5eb00e3343c3f5917127fcffcded7d",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `cvss`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in event_intelligence/src/event_intelligence/adapters/github.py, line 619: `\"cvss\": advisory.get(\"cvss\"),`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and passed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So this one test does not need the field. It says nothing about other tests.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Take the field out of the fake answer, as in the new version.",
+          "cites": [
+            "fake"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `cvss_severities` property will supplant the existing `cvss` property and contain `cvss_v3` and `cvss_v4` properties if they exist on the advisory.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    }
+  }
+}

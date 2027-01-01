@@ -1,0 +1,10 @@
+{
+  "candidate_id": "java-dependency-analyzer-github-2026-03-10-cvss-1",
+  "reviewer": "Panvee",
+  "approved": "2026-12-24",
+  "minutes": null,
+  "note": "The owner approved the test. An AI assistant prepared the draft and ran the command.",
+  "draft_sha256": "792fabff19d7f2c1ad10e85e7d2e7bbf262bb2a1c13366ab42a519a0e065d9a2",
+  "source_sha256": "fa6981621897606cad14dd771da5b8238144d2841996ff1332d7335da011d63a",
+  "requirements_sha256": "02cbc919dc5f6cc9687d90e37dc92472d7cb1124d1ee8378d3df076f4a93c66f"
+}

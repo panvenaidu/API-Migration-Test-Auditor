@@ -1,0 +1,79 @@
+{
+  "candidate_id": "arsi-native-merge",
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "sources": {
+    "base": {
+      "url": "https://codeload.github.com/ARSI-LAB/ARSI/tar.gz/ef7fb0d7d875f4ffe0286ff0c7f153331cb3ec34",
+      "sha256": "993b1e036f50465fa7767102994ad6553dabf8d483310453015238c5568b45e8"
+    },
+    "fixed": {
+      "url": "https://codeload.github.com/ARSI-LAB/ARSI/tar.gz/ff24adefa51e7bb98f5a2407891902d03b6e3fb9",
+      "sha256": "e31a8040cf15136d1a520eea801b3cb17ad00dcadfbcc657520cfbbfafe56930"
+    }
+  },
+  "layout": "in_place",
+  "requirements": "requirements.txt",
+  "fake_answer": {
+    "line": 44,
+    "field": "merge_commit_sha",
+    "api_version": "2026-03-10",
+    "route": "/repos/{owner}/{repo}/pulls/{pull_number}"
+  },
+  "steps": [
+    {
+      "name": "original",
+      "arm": "original",
+      "app": "base",
+      "tests": "base",
+      "test_id": ".github/workflows/bridge/tests/test_import_plan.py::ImportPlanTests::test_native_merge_preserves_internal_merge_and_every_parent_diff",
+      "expect": {
+        "passed": 1
+      }
+    },
+    {
+      "name": "control",
+      "arm": "control",
+      "app": "base",
+      "tests": "base",
+      "test_id": ".github/workflows/bridge/tests/test_import_plan.py::ImportPlanTests::test_native_merge_preserves_internal_merge_and_every_parent_diff",
+      "expect": {
+        "passed": 1,
+        "matches": 1
+      }
+    },
+    {
+      "name": "omit",
+      "arm": "change",
+      "app": "base",
+      "tests": "base",
+      "test_id": ".github/workflows/bridge/tests/test_import_plan.py::ImportPlanTests::test_native_merge_preserves_internal_merge_and_every_parent_diff",
+      "expect": {
+        "failed": 1,
+        "matches": 1,
+        "output": "self.assertTrue(plan.native_merge)\nE   AssertionError: False is not true"
+      }
+    },
+    {
+      "name": "before",
+      "arm": null,
+      "app": "base",
+      "tests": "fixed",
+      "test_id": ".github/workflows/bridge/tests/test_import_plan.py::ImportPlanTests::test_native_merge_preserves_internal_merge_and_every_parent_diff",
+      "expect": {
+        "failed": 1,
+        "output": "self.assertTrue(plan.native_merge)\nE   AssertionError: False is not true"
+      }
+    },
+    {
+      "name": "after",
+      "arm": null,
+      "app": "fixed",
+      "tests": "fixed",
+      "test_id": ".github/workflows/bridge/tests/test_import_plan.py::ImportPlanTests::test_native_merge_preserves_internal_merge_and_every_parent_diff",
+      "expect": {
+        "passed": 1
+      }
+    }
+  ]
+}

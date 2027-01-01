@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "ogayn-github-2026-03-10-cvss-1",
+  "kind": "candidate",
+  "rule_id": "github-2026-03-10-cvss",
+  "repository": "https://github.com/Or-Harari/OGAYN",
+  "commit": "afbe303428eb7be60bfd9ce620febf1769c84914",
+  "test_id": "event_intelligence/tests/test_github_adapter.py",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "mock",
+      "path": "event_intelligence/tests/test_github_adapter.py",
+      "line": 92
+    },
+    {
+      "role": "version_header",
+      "path": "event_intelligence/src/event_intelligence/adapters/github.py",
+      "line": 130
+    },
+    {
+      "role": "field_read",
+      "path": "event_intelligence/src/event_intelligence/adapters/github.py",
+      "line": 619
+    }
+  ],
+  "reasons": [
+    "App code asks for 2026-03-10 and reads cvss, and this test's fake answer still has it.",
+    "App code also names the route part reports at backend/scripts/reconcile_trade_analytics.py:56."
+  ],
+  "coverage_gaps": [
+    "Read without running. The version, route and field read were not observed together at run time."
+  ]
+}

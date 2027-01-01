@@ -1,0 +1,68 @@
+{
+  "candidate_id": "croft-release-label",
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "sources": {
+    "base": {
+      "url": "https://codeload.github.com/vitali87/croft/tar.gz/b0a633b261b9b9160eba612bd1351ab847433c5b",
+      "sha256": "ebc28a815e408ab479e0a20823cd3cab11ee4c0878f597f49f6fe90ff871cb86"
+    },
+    "fixed": {
+      "url": "https://codeload.github.com/vitali87/croft/tar.gz/93f157ab3e1f34cb969ba6cd2976c9e98405069c",
+      "sha256": "c01117230296d7069a46334b879bf1f3c1445b58b19f5abd23022e47167be263"
+    }
+  },
+  "layout": "in_place",
+  "requirements": "requirements.txt",
+  "fake_answer": {
+    "line": 185,
+    "field": "merge_commit_sha",
+    "api_version": "2026-03-10",
+    "route": "/repos/{owner}/{repo}/pulls/{pull_number}"
+  },
+  "steps": [
+    {
+      "name": "original",
+      "arm": "original",
+      "app": "base",
+      "tests": "base",
+      "test_id": "scripts/tests/test_release_now.py::Cli::test_prints_the_verdict_and_writes_the_summary",
+      "expect": {
+        "passed": 1
+      }
+    },
+    {
+      "name": "control",
+      "arm": "control",
+      "app": "base",
+      "tests": "base",
+      "test_id": "scripts/tests/test_release_now.py::Cli::test_prints_the_verdict_and_writes_the_summary",
+      "expect": {
+        "passed": 1,
+        "matches": 1
+      }
+    },
+    {
+      "name": "omit",
+      "arm": "change",
+      "app": "base",
+      "tests": "base",
+      "test_id": "scripts/tests/test_release_now.py::Cli::test_prints_the_verdict_and_writes_the_summary",
+      "expect": {
+        "failed": 1,
+        "matches": 1,
+        "output": "'release_now=false\\n' != 'release_now=true\\n'"
+      }
+    },
+    {
+      "name": "after",
+      "arm": null,
+      "app": "fixed",
+      "tests": "fixed",
+      "test_id": "scripts/tests/test_release_now.py::Cli::test_prints_the_verdict_and_writes_the_summary",
+      "expect": {
+        "passed": 1
+      }
+    }
+  ]
+}

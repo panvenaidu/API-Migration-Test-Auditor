@@ -1,0 +1,8 @@
+{
+  "rule_id": "github-2026-03-10-assignee",
+  "reviewer": "Panvee",
+  "approved": "2026-12-23",
+  "note": "The owner approved the rule. An AI assistant ran the command.",
+  "rule_sha256": "6609732e86b0a872c66ba2222aef18d78f36d3efc5e00966c8523a7c84d255e6",
+  "comparison_sha256": "eef22d6e5b667bbb996748b42f18f42e9de19c5c6700134f24eae46c5827a6a3"
+}

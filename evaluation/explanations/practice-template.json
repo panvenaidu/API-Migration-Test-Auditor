@@ -1,0 +1,669 @@
+{
+  "method": "template",
+  "cases": {
+    "plotroom-broken-11": {
+      "verdict": "no_regression_observed",
+      "evidence_sha256": "74ba19b1797c127a7868e982273f9523c71cd36e96951c9ac3fffa271b859050",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/adapters/store_sqlite/github_sql.py, line 153: `row.merge_commit_sha,`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and passed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So this one test does not need the field. It says nothing about other tests.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Take the field out of the fake answer, as in the new version.",
+          "cites": [
+            "fake"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "plotroom-broken-15": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "4f4f67d96473e87f6e5ee1c8835191f6d4c47366d956d3ec5088b8c45674281d",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/adapters/store_sqlite/github_sql.py, line 153: `row.merge_commit_sha,`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "plotroom-fixed-11": {
+      "verdict": "inconclusive",
+      "evidence_sha256": "2e73c4d6df35701edf99525329aac1be615b0546eac330592febc9aa5026de49",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/adapters/store_sqlite/github_sql.py, line 153: `row.merge_commit_sha,`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and passed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The runs give no clear answer, so they show nothing.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The field was found 118 times in the control step and 122 times in the step without it. The app behaved differently, so the two steps cannot be compared fairly.",
+          "cites": [
+            "limits"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Read the test and its fake answer, and decide by hand.",
+          "cites": [
+            "test",
+            "fake"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "plotroom-fixed-15": {
+      "verdict": "inconclusive",
+      "evidence_sha256": "a3a9d7ae1da5faf24c69eac15c790f911fe7bf3bb8d6d90c8b6bcbbb55bbe72f",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/adapters/store_sqlite/github_sql.py, line 153: `row.merge_commit_sha,`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “Without the field the app asked for something else, and the fake answer refused: POST /graphql (503)”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The runs give no clear answer, so they show nothing.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Read the test and its fake answer, and decide by hand.",
+          "cites": [
+            "test",
+            "fake"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/pulls.py:44": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "325025cf28029198e3bb0d69ac1484af47ccf0e6273e6d26c10d382e7dfd16c1",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/core/pulls.py, line 44: `\"merge_commit\": pull.merge_commit_sha,`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/merge_controller.py:136": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "078445692914af71830ad7bf83f89b07cb4b0ef19419608e6ded1d63ba61e303",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/core/merge_controller.py, line 136: `if pull.merge_commit_sha is None:`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/github.py:196": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "f9df5ff3597c83fb877b4a8773551a4cfde3fd67a573c73597d5ad66284bdbe3",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/core/github.py, line 196: `return pull.merge_commit_sha is not None and pull.merged_by is not None`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/unit_of_work.py:296": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "bb200db3d57f2b5daddd7de4e2ca6d3f5f00547fd423b82ccdabc0533a1565aa",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/core/unit_of_work.py, line 296: `prior is not None and prior.merge_commit_sha != pull.merge_commit_sha`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/adapters/github/__init__.py:262": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "da76164b6ee39c91f82642d6c58ea043f0a85675066f5d2160a8bf9e2541ce18",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/adapters/github/__init__.py, line 262: `merge_sha = row.get(\"merge_commit_sha\")`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/adapters/github/read.py:507": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "94d2e7c34a4f1b242a6e707cabfeef6e50b59abb6fef7aa99d9c2dacb482447d",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/adapters/github/read.py, line 507: `oid = _merge_oid(detail[\"merge_commit_sha\"])`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/adapters/github/details.py:959": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "afeda60f002a1b72a0e3b506912bd18b95a655cb827ab4cac84db6950f93c0a1",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in src/plotroom/adapters/github/details.py, line 959: `\"merge commit\" if pull.merge_commit_sha is None else \"merger\",`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    },
+    "scripts/github_fixture_atomic_update.py:444": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "64914cedee66a0b7fd919439bc8d0f76887b2a7b385cb4d30bd84a13665b5d4f",
+      "sentences": [
+        {
+          "part": "change",
+          "text": "From version 2026-03-10, GitHub's answers no longer have `merge_commit_sha`.",
+          "cites": [
+            "note"
+          ]
+        },
+        {
+          "part": "use",
+          "text": "The app reads it in scripts/github_fixture_atomic_update.py, line 444: `witness_oid = sha(row.get(\"merge_commit_sha\"))`.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "The test passed 3 of 3 times with the field, and failed 3 of 3 times without it.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "What was recorded without it: “assert [] == ['passed']”.",
+          "cites": [
+            "runs"
+          ]
+        },
+        {
+          "part": "result",
+          "text": "So it passes today only because its fake answer still has the field.",
+          "cites": [
+            "fake",
+            "runs"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "Check what the app does at that line when the field is missing.",
+          "cites": [
+            "app"
+          ]
+        },
+        {
+          "part": "next",
+          "text": "GitHub's note says: “The `merge_commit_sha` property is removed from pull request payloads across all endpoints that return pull request objects.”",
+          "cites": [
+            "note"
+          ]
+        }
+      ]
+    }
+  }
+}

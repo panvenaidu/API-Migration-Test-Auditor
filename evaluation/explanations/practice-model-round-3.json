@@ -1,0 +1,197 @@
+{
+  "method": "model",
+  "model": "qwen3.5:9b",
+  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "ollama": "0.32.13",
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 8192,
+    "num_predict": 400
+  },
+  "rules_sha256": "f42b74fe0b1323caa7a0ec3000f01c35eb7fe29d2a6b433bff06d24ac95c761c",
+  "cases": {
+    "plotroom-broken-11": {
+      "verdict": "no_regression_observed",
+      "evidence_sha256": "74ba19b1797c127a7868e982273f9523c71cd36e96951c9ac3fffa271b859050",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code passes the value of `row.merge_commit_sha` directly to the `PullRequest` constructor. This value is stored in the new object as its `merge_commit_sha` field.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "plotroom-broken-15": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "4f4f67d96473e87f6e5ee1c8835191f6d4c47366d956d3ec5088b8c45674281d",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code passes the value of `row.merge_commit_sha` directly to the `PullRequest` constructor. This value is stored in the new object as its `merge_commit_sha` field.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "plotroom-fixed-11": {
+      "verdict": "inconclusive",
+      "evidence_sha256": "2e73c4d6df35701edf99525329aac1be615b0546eac330592febc9aa5026de49",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code passes the value of `row.merge_commit_sha` directly to the `PullRequest` constructor. This value is stored in the new object as its `merge_commit_sha` field.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "plotroom-fixed-15": {
+      "verdict": "inconclusive",
+      "evidence_sha256": "a3a9d7ae1da5faf24c69eac15c790f911fe7bf3bb8d6d90c8b6bcbbb55bbe72f",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code passes the value of `row.merge_commit_sha` directly to the `PullRequest` constructor. This value is stored in the new object as its `merge_commit_sha` field.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/pulls.py:44": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "325025cf28029198e3bb0d69ac1484af47ccf0e6273e6d26c10d382e7dfd16c1",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code assigns the value of `merge_commit_sha` from the `pull` object to the `\"merge_commit\"` key in the `row` dictionary. This stores the commit SHA as part of the data returned by the `render` method.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/merge_controller.py:136": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "078445692914af71830ad7bf83f89b07cb4b0ef19419608e6ded1d63ba61e303",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code checks if `pull.merge_commit_sha` is `None` to decide whether to record a pending event and return early. If it has a value, that SHA is used to construct an event key and stored in the context when recording the observed merge event.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/github.py:196": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "f9df5ff3597c83fb877b4a8773551a4cfde3fd67a573c73597d5ad66284bdbe3",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "It checks whether `merge_commit_sha` is not `None`. This condition must be true for the function to consider the merge record complete.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/core/unit_of_work.py:296": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "bb200db3d57f2b5daddd7de4e2ca6d3f5f00547fd423b82ccdabc0533a1565aa",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "It compares `merge_commit_sha` from the current pull request against the same field from a previously loaded pull request. If these values differ, it triggers logic to record an observation about the pull request's transition state.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/adapters/github/__init__.py:262": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "da76164b6ee39c91f82642d6c58ea043f0a85675066f5d2160a8bf9e2541ce18",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code retrieves `merge_commit_sha` from the row and checks it against a validity function only if the pull request was merged. If the SHA is invalid when the request is closed, it raises an error; otherwise, it passes the value to the returned object.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/adapters/github/read.py:507": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "94d2e7c34a4f1b242a6e707cabfeef6e50b59abb6fef7aa99d9c2dacb482447d",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code retrieves the `merge_commit_sha` from the fetched pull request details and passes it to `_merge_oid` to convert it into an object ID. This resulting OID is then used as the first argument when creating a new `MergeRecord`.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "src/plotroom/adapters/github/details.py:959": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "afeda60f002a1b72a0e3b506912bd18b95a655cb827ab4cac84db6950f93c0a1",
+      "refused_because": [
+        "guesses: appears"
+      ],
+      "used": false,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code checks whether `pull.merge_commit_sha` is `None`. If it is `None`, the string `\"merge commit\"` is used; otherwise, the string `\"merger\"` is used. This choice determines which text appears in a warning log message when no merge record is found after repeated attempts.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    },
+    "scripts/github_fixture_atomic_update.py:444": {
+      "verdict": "replay_failed",
+      "evidence_sha256": "64914cedee66a0b7fd919439bc8d0f76887b2a7b385cb4d30bd84a13665b5d4f",
+      "refused_because": [],
+      "used": true,
+      "added": [
+        {
+          "part": "use",
+          "text": "The code retrieves `merge_commit_sha` from the row, converts it to a SHA object using `sha()`, and stores the result in `witness_oid`. This value is then added to `self.commit_pins` and passed to `self.commit()` to create a witness.",
+          "cites": [
+            "app"
+          ]
+        }
+      ]
+    }
+  }
+}

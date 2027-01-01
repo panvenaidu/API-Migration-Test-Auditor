@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "croft-github-2026-03-10-pull-merge-commit-sha-1-linux-original-1",
+  "kind": "run",
+  "candidate_id": "croft-github-2026-03-10-pull-merge-commit-sha-1",
+  "arm": "original",
+  "attempt": 1,
+  "input_digests": {
+    "base": "ebc28a815e408ab479e0a20823cd3cab11ee4c0878f597f49f6fe90ff871cb86",
+    "image": "786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+    "requirements.txt": "e0b4aca01005d1867f201247b29c4d2345786e83f42437c5caf563f839bf3ef8"
+  },
+  "match_count": null,
+  "outcome": "passed",
+  "duration_seconds": 1.37,
+  "detail": null
+}

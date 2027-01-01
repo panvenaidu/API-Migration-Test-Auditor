@@ -1,0 +1,38 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-8",
+  "adapter": "httpx",
+  "test_id": null,
+  "route": null,
+  "api_version": "2026-03-10",
+  "fake_file": "tests/test_junit_drain.py",
+  "fake_line": 892,
+  "reviewed_failure": null,
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "src",
+  "lockfile_from": "base",
+  "requirements": null,
+  "skip_packages": [
+    "pywin32"
+  ],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "test_choices": [
+    "tests/test_junit_drain.py::test_the_trials_unread_heads_end_in_a_bounded_number_of_polls",
+    "tests/test_junit_drain.py::test_a_check_still_open_after_a_full_read_is_closed_and_looked_up_afresh_later",
+    "tests/test_junit_drain.py::test_a_head_a_pr_returns_to_during_its_read_is_not_closed",
+    "tests/test_junit_drain.py::test_a_head_a_pr_returns_to_between_attempts_is_left_to_that_pr",
+    "tests/test_junit_drain.py::test_the_sweep_adds_no_read_for_open_held_or_main_window_heads",
+    "tests/test_junit_drain.py::test_the_unread_selection"
+  ],
+  "route_choices": [
+    "/repos/{owner}/{repo}/pulls",
+    "/repos/{owner}/{repo}/pulls/{pull_number}"
+  ],
+  "notes": [
+    "The test file uses an HTTPX mock transport. The version and route are checked while the test runs.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "Left out, because they have no Linux wheel: pywin32."
+  ]
+}

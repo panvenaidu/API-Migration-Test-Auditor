@@ -1,0 +1,35 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-13",
+  "adapter": "httpx",
+  "test_id": null,
+  "route": null,
+  "api_version": "2026-03-10",
+  "fake_file": "tests/test_merge_sha_backfill.py",
+  "fake_line": 129,
+  "reviewed_failure": null,
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "src",
+  "lockfile_from": "base",
+  "requirements": null,
+  "skip_packages": [
+    "pywin32"
+  ],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "test_choices": [
+    "tests/test_merge_sha_backfill.py::test_explicit_rest_fallback_uses_provider_oid",
+    "tests/test_merge_sha_backfill.py::test_bad_rest_proof_leaves_pending",
+    "tests/test_merge_sha_backfill.py::test_bounded_attempts_rotate_across_restart_and_honor_cooldown"
+  ],
+  "route_choices": [
+    "/repos/{owner}/{repo}/pulls",
+    "/repos/{owner}/{repo}/pulls/{pull_number}"
+  ],
+  "notes": [
+    "The test file uses an HTTPX mock transport. The version and route are checked while the test runs.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "Left out, because they have no Linux wheel: pywin32."
+  ]
+}

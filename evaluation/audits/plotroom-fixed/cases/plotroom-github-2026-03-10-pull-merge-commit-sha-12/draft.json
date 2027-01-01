@@ -1,0 +1,70 @@
+{
+  "candidate_id": "plotroom-github-2026-03-10-pull-merge-commit-sha-12",
+  "adapter": "httpx",
+  "test_id": null,
+  "route": null,
+  "api_version": "2026-03-10",
+  "fake_file": "tests/test_merge_sha_backfill.py",
+  "fake_line": 52,
+  "reviewed_failure": null,
+  "image": "python:3.14.4-bookworm@sha256:786d12398a4b61918e68bc30d93d0bd679a95136bbbd1dbe4d96f116636516bc",
+  "python_version": "3.14",
+  "layout": "src",
+  "lockfile_from": "base",
+  "requirements": null,
+  "skip_packages": [
+    "pywin32"
+  ],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "test_choices": [
+    "tests/test_merge_sha_backfill.py::test_old_row_finalizes_once_and_preserves_list_watermark",
+    "tests/test_merge_sha_backfill.py::test_explicit_rest_fallback_uses_provider_oid",
+    "tests/test_merge_sha_backfill.py::test_bad_graph_proof_leaves_pending_and_does_not_log_payload",
+    "tests/test_merge_sha_backfill.py::test_bad_rest_proof_leaves_pending",
+    "tests/test_merge_sha_backfill.py::test_bounded_attempts_rotate_across_restart_and_honor_cooldown",
+    "tests/test_merge_sha_backfill.py::test_concurrent_and_later_evidence_preserves_established_sha",
+    "tests/test_merge_sha_backfill.py::test_failed_read_can_recover_next_cycle",
+    "tests/test_merge_sha_backfill.py::test_historical_row_backfills_quietly",
+    "tests/test_merge_sha_backfill.py::test_optional_read_budget_scales_to_fast_poll_freshness",
+    "tests/test_merge_sha_backfill.py::test_first_pass_reads_the_newest_merged_prs_first",
+    "tests/test_merge_sha_backfill.py::test_always_failing_read_ends_after_bounded_attempts_and_the_rest_drain",
+    "tests/test_merge_sha_backfill.py::test_failed_prs_retry_after_fresh_ones_least_recently_attempted_first",
+    "tests/test_merge_sha_backfill.py::test_found_after_failures_is_applied_without_an_end_state",
+    "tests/test_merge_sha_backfill.py::test_exhausted_pr_is_selected_again_with_a_fresh_count_once_it_changes",
+    "tests/test_merge_sha_backfill.py::test_rate_limited_read_is_an_attempt_but_never_an_end_state",
+    "tests/test_merge_sha_backfill.py::test_failures_that_say_nothing_about_the_pr_never_end_the_retries",
+    "tests/test_merge_sha_backfill.py::test_graphql_authorization_errors_never_end_the_retries_and_recover_on_access",
+    "tests/test_merge_sha_backfill.py::test_other_graphql_errors_still_count_toward_the_end_state",
+    "tests/test_merge_sha_backfill.py::test_the_backfill_reads_a_bounded_batch_each_poll_and_finishes_a_long_history",
+    "tests/test_merge_sha_backfill.py::test_no_read_starts_when_too_little_of_the_window_is_left",
+    "tests/test_lane_sessions.py::test_two_sessions_with_one_token_each_work_their_own_lane",
+    "tests/test_lane_sessions.py::test_the_other_client_shapes_and_a_branch_switch",
+    "tests/test_lane_sessions.py::test_a_desktop_proxy_selects_its_lane_without_changing_a_peer",
+    "tests/test_lane_sessions.py::test_a_proxy_outside_the_repository_can_use_an_explicit_anchor",
+    "tests/test_lane_sessions.py::test_a_bad_selection_replaces_the_previous_worktree",
+    "tests/test_log_retention.py::test_the_daemon_deletes_the_log_of_a_closed_pull_request_after_the_grace_period",
+    "tests/test_log_retention.py::test_a_log_on_an_open_pull_requests_head_stays_whoever_owns_it",
+    "tests/test_log_retention.py::test_a_log_reachable_again_gets_a_whole_grace_period_when_it_is_lost_again",
+    "tests/test_log_retention.py::test_a_pull_request_reopened_and_closed_between_two_looks_starts_the_grace_again",
+    "tests/test_merge_records.py::test_hand_merge_records_merger_time_and_no_auto_merge",
+    "tests/test_merge_records.py::test_auto_merge_records_who_armed_it_and_when",
+    "tests/test_merge_records.py::test_auto_merge_disabled_before_a_hand_merge_is_not_armed",
+    "tests/test_merge_records.py::test_a_merger_that_arrives_late_is_completed_on_a_later_poll",
+    "tests/test_merge_records.py::test_a_later_list_poll_keeps_the_merge_record",
+    "tests/test_merge_records.py::test_the_list_poll_records_the_merge_time_without_a_detail_read",
+    "tests/test_merge_records.py::test_a_long_merged_row_without_a_merger_is_read_after_the_newer_ones",
+    "tests/test_merge_records.py::test_rows_missing_a_merge_commit_are_read_before_rows_missing_only_a_merger",
+    "tests/test_merge_records.py::test_auto_merge_armed_by_any_merge_method_is_recorded"
+  ],
+  "route_choices": [
+    "/repos/{owner}/{repo}/pulls",
+    "/repos/{owner}/{repo}/pulls/{pull_number}"
+  ],
+  "notes": [
+    "The test file uses an HTTPX mock transport. The version and route are checked while the test runs.",
+    "The fake answer sits outside any test. The choices were found by following names, so check that the test really uses it.",
+    "Left out, because they have no Linux wheel: pywin32."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "candidate_id": "plotroom-483-webhook-read",
+  "image": "python:3.14.4-slim-bookworm@sha256:fc74d22ffd0d5ac395a4b7bdda75a4539758862c49ebf3005647084631e63789",
+  "python_version": "3.14",
+  "sources": {
+    "base": {
+      "url": "https://codeload.github.com/mgd43b/plotroom/tar.gz/e2477dfc5a7039932123298c4bba223513aee326",
+      "sha256": "bb14702917c798b852b9e7f26bd36344d334a04c2cbeb61223dd94930011bc8f"
+    },
+    "fixed": {
+      "url": "https://codeload.github.com/mgd43b/plotroom/tar.gz/5d9550c1f31d1959f680a4916b558c877658a45b",
+      "sha256": "cfe21149b6625a511d3a966f1fbce837a85eb0c4d6e1fba20468ee0726aa8871"
+    }
+  },
+  "lockfile_from": "base",
+  "skip_packages": [
+    "pywin32",
+    "httpx2-jsfetch",
+    "ruff",
+    "pyright",
+    "nodeenv",
+    "pytest-xdist"
+  ],
+  "pytest_plugins": [
+    "pytest_asyncio.plugin"
+  ],
+  "steps": [
+    {
+      "name": "original",
+      "arm": "original",
+      "app": "base",
+      "tests": "base",
+      "test_id": "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll",
+      "expect": {
+        "passed": 1
+      }
+    },
+    {
+      "name": "control",
+      "arm": "control",
+      "app": "base",
+      "tests": "base",
+      "test_id": "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll",
+      "expect": {
+        "passed": 1,
+        "matches": 3
+      }
+    },
+    {
+      "name": "omit",
+      "arm": "change",
+      "app": "base",
+      "tests": "base",
+      "test_id": "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_read_judges_the_merge_without_waiting_for_the_poll",
+      "expect": {
+        "failed": 1,
+        "matches": 3,
+        "output": "assert [] == ['passed']"
+      }
+    },
+    {
+      "name": "before",
+      "arm": null,
+      "app": "base",
+      "tests": "fixed",
+      "test_id": "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit",
+      "expect": {
+        "failed": 2,
+        "output": "assert (None, None)"
+      }
+    },
+    {
+      "name": "after",
+      "arm": null,
+      "app": "fixed",
+      "tests": "fixed",
+      "test_id": "tests/test_merge_audit_and_commit_reads.py::test_a_merge_webhook_judges_the_merge_when_rest_sends_no_merge_commit",
+      "expect": {
+        "passed": 2
+      }
+    }
+  ]
+}

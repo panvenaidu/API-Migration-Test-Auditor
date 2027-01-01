@@ -1,0 +1,10 @@
+{
+  "candidate_id": "ogayn-github-2026-03-10-cvss-1",
+  "reviewer": "Panvee",
+  "approved": "2026-12-24",
+  "minutes": null,
+  "note": "The owner approved the test. An AI assistant prepared the draft and ran the command.",
+  "draft_sha256": "16b159ca4d15f67e100b6745e9a518c48718f57c4e2878f2bb4f3579762a48f0",
+  "source_sha256": "e111883c7a9b10a04c42b4cdc6f77d36ceb2d85971614a65358bd6632e15dc0c",
+  "requirements_sha256": "fd3563baaea2d4eb378696bfb0d6b227375962340a5785c4195c60396eb36f82"
+}

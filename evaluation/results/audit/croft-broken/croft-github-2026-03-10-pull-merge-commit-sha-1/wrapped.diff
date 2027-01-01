@@ -1,0 +1,5 @@
+--- scripts/tests/test_release_now.py
++++ wrapped
+@@ -185 +185 @@
+-        f"{API}pulls/{number}": {"number": number, "merge_commit_sha": merge_sha},
++        f"{API}pulls/{number}": __import__("auditor_wrap").answer({"number": number, "merge_commit_sha": merge_sha}),

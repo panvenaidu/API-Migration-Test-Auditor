@@ -1,0 +1,5 @@
+--- tests/test_native_codeql_publication.py
++++ wrapped
+@@ -40 +40 @@
+-        self.pull = {'state': 'open', 'head': {'sha': HEAD}, 'base': {'ref': 'main', 'sha': BASE}, 'merge_commit_sha': MERGE}
++        self.pull = __import__("auditor_wrap").answer({'state': 'open', 'head': {'sha': HEAD}, 'base': {'ref': 'main', 'sha': BASE}, 'merge_commit_sha': MERGE})

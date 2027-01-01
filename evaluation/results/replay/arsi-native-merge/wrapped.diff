@@ -1,0 +1,5 @@
+--- .github/workflows/bridge/tests/test_import_plan.py
++++ wrapped
+@@ -44 +44 @@
+-        original = dict({'merged': True, 'merge_commit_sha': outer, 'head': {'sha': topic}}, **fields)
++        original = dict(__import__("auditor_wrap").answer({'merged': True, 'merge_commit_sha': outer, 'head': {'sha': topic}}), **fields)

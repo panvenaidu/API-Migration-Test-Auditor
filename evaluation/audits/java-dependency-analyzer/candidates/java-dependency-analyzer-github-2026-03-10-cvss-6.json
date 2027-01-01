@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "java-dependency-analyzer-github-2026-03-10-cvss-6",
+  "kind": "candidate",
+  "rule_id": "github-2026-03-10-cvss",
+  "repository": "https://github.com/rcw3bb/java-dependency-analyzer",
+  "commit": "842d9be7ad25dd79be20cab28b40f5a2df45416b",
+  "test_id": "tests/scanners/test_ghsa_scanner.py::TestGhsaScanner::test_cve_id_falls_back_to_ghsa_id",
+  "scenario": "current_version",
+  "observed_version": "2026-03-10",
+  "target_version": null,
+  "locations": [
+    {
+      "role": "mock",
+      "path": "tests/scanners/test_ghsa_scanner.py",
+      "line": 234
+    },
+    {
+      "role": "version_header",
+      "path": "java_dependency_analyzer/scanners/ghsa_scanner.py",
+      "line": 31
+    },
+    {
+      "role": "field_read",
+      "path": "java_dependency_analyzer/scanners/ghsa_scanner.py",
+      "line": 206
+    },
+    {
+      "role": "test",
+      "path": "tests/scanners/test_ghsa_scanner.py",
+      "line": 226
+    }
+  ],
+  "reasons": [
+    "App code asks for 2026-03-10 and reads cvss, and this test's fake answer still has it.",
+    "App code also names the route part advisories at java_dependency_analyzer/scanners/ghsa_scanner.py:29."
+  ],
+  "coverage_gaps": [
+    "Read without running. The version, route and field read were not observed together at run time."
+  ]
+}

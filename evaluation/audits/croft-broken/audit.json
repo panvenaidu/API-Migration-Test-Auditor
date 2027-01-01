@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/vitali87/croft",
+  "commit": "b0a633b261b9b9160eba612bd1351ab847433c5b",
+  "source": {
+    "url": "https://codeload.github.com/vitali87/croft/tar.gz/b0a633b261b9b9160eba612bd1351ab847433c5b",
+    "sha256": "ebc28a815e408ab479e0a20823cd3cab11ee4c0878f597f49f6fe90ff871cb86"
+  },
+  "rules": {
+    "github-2026-03-10-pull-merge-commit-sha": "c48a7897b6b7c9c6a7bff8fda8a579793c12876d83c041f9983036c350e83293",
+    "github-2026-03-10-rate-limit-rate": "68e38be8e1599c486b680c74816dada32a17b4291b0b6f72031321d3975385c8"
+  },
+  "files_read": 37,
+  "files_skipped": 0
+}

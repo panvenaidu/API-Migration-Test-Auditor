@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "ogayn-github-2026-03-10-cvss-1-linux-finding",
+  "kind": "finding",
+  "candidate_id": "ogayn-github-2026-03-10-cvss-1",
+  "run_ids": [
+    "ogayn-github-2026-03-10-cvss-1-linux-original-1",
+    "ogayn-github-2026-03-10-cvss-1-linux-original-2",
+    "ogayn-github-2026-03-10-cvss-1-linux-original-3",
+    "ogayn-github-2026-03-10-cvss-1-linux-control-1",
+    "ogayn-github-2026-03-10-cvss-1-linux-control-2",
+    "ogayn-github-2026-03-10-cvss-1-linux-control-3",
+    "ogayn-github-2026-03-10-cvss-1-linux-change-1",
+    "ogayn-github-2026-03-10-cvss-1-linux-change-2",
+    "ogayn-github-2026-03-10-cvss-1-linux-change-3"
+  ],
+  "observation": "no_regression_observed",
+  "evidence": [
+    {
+      "claim": "The test that ran: event_intelligence/tests/test_github_adapter.py::test_source_profile_and_release_advisory_mapping_are_explicit",
+      "url": "https://github.com/Or-Harari/OGAYN/blob/afbe303428eb7be60bfd9ce620febf1769c84914/event_intelligence/tests/test_github_adapter.py#L101"
+    }
+  ],
+  "limits": [
+    "Computed from the runs alone. It is not a claim that the project has a bug.",
+    "Each arm ran 3 times.",
+    "This test uses a made-up address, api.github.test. The approved draft says that it stands for GitHub's API."
+  ],
+  "review": null
+}

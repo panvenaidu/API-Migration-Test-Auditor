@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/Or-Harari/OGAYN",
+  "commit": "afbe303428eb7be60bfd9ce620febf1769c84914",
+  "source": {
+    "url": "https://codeload.github.com/Or-Harari/OGAYN/tar.gz/afbe303428eb7be60bfd9ce620febf1769c84914",
+    "sha256": "e111883c7a9b10a04c42b4cdc6f77d36ceb2d85971614a65358bd6632e15dc0c"
+  },
+  "rules": {
+    "github-2026-03-10-assignee": "4bd316c435a05dfe995a2059cb2807b052630f196fd436a3ff7ee0a2c233927e",
+    "github-2026-03-10-cvss": "ba9cf46248a4d2951f013375097a4ec43f82b6dfeb6b9741f39fec1977d77add",
+    "github-2026-03-10-pull-merge-commit-sha": "c48a7897b6b7c9c6a7bff8fda8a579793c12876d83c041f9983036c350e83293",
+    "github-2026-03-10-rate-limit-rate": "68e38be8e1599c486b680c74816dada32a17b4291b0b6f72031321d3975385c8"
+  },
+  "files_read": 548,
+  "files_skipped": 0
+}
